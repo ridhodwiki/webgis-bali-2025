@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data &amp; Statistik BPS Bali 2025 | Atlas SIG Bali (SENS 11)</title>
+    <meta name="description" content="Tabel 1 jenis data, statistik penduduk menurut agama, banyaknya tempat peribadatan per kabupaten/kota di Provinsi Bali 2025, scatter plot korelasi Pearson, dan ekspor CSV.">
+    <meta name="theme-color" content="#04233B">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Atlas SIG Bali 2025 (SENS 11)">
+    <meta property="og:title" content="Data &amp; Statistik BPS Bali 2025 | Atlas SIG Bali (SENS 11)">
+    <meta property="og:description" content="Statistik lengkap pemeluk agama &amp; tempat peribadatan 9 kabupaten/kota Bali 2025, scatter korelasi Pearson r = 0,35, dan ekspor CSV.">
+    <meta property="og:url" content="https://ridhodwiki.github.io/webgis-bali-2025/data.html">
+    <meta property="og:image" content="https://ridhodwiki.github.io/webgis-bali-2025/img/sig/gambar4-grafik-rasio.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <div class="pub-strip">
+        <div class="container pub-strip-inner">
+            <div class="pub-strip-venue">
+                <strong>SENS 11</strong>
+                <span>Science and Engineering National Seminar 11, Semarang, 22 Desember 2026</span>
+            </div>
+            <div class="pub-strip-meta">E-ISSN: 2985-3532</div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-link">
+                <img src="img/sig/logo-sens11.png" alt="Logo Science and Engineering National Seminar 11" width="531" height="177" class="brand-logo" fetchpriority="high">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-title">
+                    <span class="brand-name">Atlas SIG Bali</span>
+                    <span class="brand-sub">Data BPS Provinsi Bali 2025</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Navigasi utama">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="peta.html" class="nav-link">Peta Interaktif</a>
+                <a href="data.html" class="nav-link" aria-current="page">Data &amp; Statistik</a>
+                <a href="metode.html" class="nav-link">Metodologi</a>
+                <a href="analisis.html" class="nav-link">Hasil &amp; Pembahasan</a>
+                <a href="tentang.html" class="nav-link">Makalah &amp; Penulis</a>
+            </nav>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span>Menu</span>
+            </button>
+        </div>
+
+        <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navigasi seluler">
+            <ul class="mobile-drawer-list">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="peta.html">Peta Interaktif</a></li>
+                <li><a href="data.html" aria-current="page">Data &amp; Statistik</a></li>
+                <li><a href="metode.html">Metodologi</a></li>
+                <li><a href="analisis.html">Hasil &amp; Pembahasan</a></li>
+                <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="page-masthead">
+            <div class="container">
+                <nav class="breadcrumb-trail" aria-label="Jalur halaman">
+                    <a href="index.html">Beranda</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Data &amp; Statistik</span>
+                </nav>
+                <h1 data-hero="lead">Data Spasial, Nonspasial &amp; Statistik BPS Bali 2025</h1>
+                <p class="lead" data-hero="support">
+                    Seluruh angka atribut diverifikasi terhadap publikasi BPS Provinsi Bali tahun 2025 <a class="cite" href="tentang.html#ref-1">[1]</a><a class="cite" href="tentang.html#ref-3">[3]</a><a class="cite" href="tentang.html#ref-15">[15]</a> dan dapat disaring, diurutkan, maupun diekspor ke format CSV.
+                </p>
+                <div class="masthead-rule" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- Tabel 1: Jenis Data dan Sumber (Persis Makalah SENS 11) -->
+        <section class="section" aria-labelledby="heading-tabel1">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="heading-tabel1">Tabel 1. Jenis Data dan Sumber Penelitian</h2>
+                    <p>
+                        Data yang ditampilkan pada peta merupakan total seluruh kategori agama dan tempat ibadah pada tiap kabupaten/kota; rincian per agama tidak dijadikan layer terpisah.
+                    </p>
+                </div>
+
+                <div class="table-scroll" data-reveal="editorial">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Variabel</th>
+                                <th>Bentuk Data</th>
+                                <th>Sumber Resmi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Batas kabupaten/kota Bali</strong></td>
+                                <td>Spasial (poligon)</td>
+                                <td>LapakGIS.com, layer <span class="mono" style="font-size: 0.85em;">BATAS_KABKOTA_AR</span> edisi Juli 2026 <a class="cite" href="tentang.html#ref-20">[20]</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jumlah total pemeluk agama 2025</strong></td>
+                                <td>Nonspasial (angka per wilayah)</td>
+                                <td>BPS Provinsi Bali, tabel jumlah penduduk menurut agama <a class="cite" href="tentang.html#ref-1">[1]</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jumlah total tempat peribadatan 2025</strong></td>
+                                <td>Nonspasial (angka per wilayah)</td>
+                                <td>BPS Provinsi Bali, tabel banyaknya tempat peribadatan <a class="cite" href="tentang.html#ref-3">[3]</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts: Komposisi & Scatter Korelasi Pearson -->
+        <section class="section section-surface" aria-labelledby="heading-grafik-data">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="heading-grafik-data">Distribusi Provinsi dan Sebaran Korelasi</h2>
+                    <p>Proporsi pemeluk menurut agama, komposisi unit fasilitas peribadatan, serta sebaran hubungan pemeluk terhadap fasilitas (n = 9).</p>
+                </div>
+
+                <div class="two-col" data-stagger="wave" style="margin-bottom: var(--space-5);">
+                    <div class="chart-panel" data-reveal="sheet">
+                        <h3>Komposisi Pemeluk Agama di Provinsi Bali (2025)</h3>
+                        <p class="chart-subtitle">Total 4.388.118 jiwa: Hindu 86,38% (3.790.611 jiwa), Islam 10,31%, dan agama lainnya</p>
+                        <div class="chart-box chart-box-sm">
+                            <canvas id="chartAgamaBali" aria-label="Diagram donat komposisi pemeluk agama Provinsi Bali 2025" role="img"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-panel" data-reveal="sheet">
+                        <h3>Komposisi Fisik Tempat Peribadatan di Bali (2025)</h3>
+                        <p class="chart-subtitle">Total 6.280 unit fasilitas publik tercatat BPS (pura umum tanpa pura keluarga)</p>
+                        <div class="chart-box chart-box-sm">
+                            <canvas id="chartIbadahBali" aria-label="Diagram batang jenis tempat peribadatan Provinsi Bali 2025" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-panel" data-reveal="sheet">
+                    <h3>Hubungan Jumlah Pemeluk dan Tempat Peribadatan pada Sembilan Wilayah (r = 0,35)</h3>
+                    <p class="chart-subtitle">
+                        Korelasi Pearson r = 0,35 (positif lemah dan belum signifikan secara statistik dengan n = 9) <a class="cite" href="tentang.html#ref-23">[23]</a><a class="cite" href="tentang.html#ref-25">[25]</a>. Oranye: Kota Denpasar (rasio 0,70); hijau tua: Tabanan (rasio 2,59); biru: Bangli &amp; Klungkung.
+                    </p>
+                    <div class="chart-box chart-box-sm">
+                        <canvas id="chartScatterKorelasi" aria-label="Diagram sebar jumlah pemeluk agama terhadap jumlah tempat peribadatan 9 kabupaten/kota Provinsi Bali 2025" role="img"></canvas>
+                    </div>
+                    <p class="chart-caption">
+                        Catatan keterbatasan: jumlah wilayah hanya sembilan sehingga koefisien korelasi dibaca sebagai gambaran awal, bukan pembuktian kausal, dan belum memperhitungkan autokorelasi spasial antarwilayah <a class="cite" href="tentang.html#ref-26">[26]</a>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filterable Attribute Tables + CSV Export -->
+        <section class="section" aria-labelledby="heading-tabel-atribut">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="heading-tabel-atribut">Tabel Atribut Sembilan Kabupaten/Kota (BPS Bali 2025)</h2>
+                    <p>Gunakan kotak pencarian untuk menyaring kedua tabel secara bersamaan, klik judul kolom untuk mengurutkan, atau unduh langsung dalam format CSV.</p>
+                </div>
+
+                <div class="table-toolbar">
+                    <div class="search-field">
+                        <label for="table-search">Saring kabupaten/kota atau kelas</label>
+                        <input id="table-search" type="search" class="text-input" placeholder="Misalnya: Denpasar, Tabanan, Buleleng...">
+                    </div>
+                    <div class="action-row">
+                        <button type="button" id="btn-export-pemeluk" class="btn btn-green btn-sm">Unduh CSV Pemeluk</button>
+                        <button type="button" id="btn-export-ibadah" class="btn btn-primary btn-sm">Unduh CSV Tempat Ibadah</button>
+                        <button type="button" onclick="window.print()" class="btn btn-secondary btn-sm">Cetak Halaman</button>
+                    </div>
+                </div>
+
+                <!-- Tabel Atribut 1: Pemeluk Agama -->
+                <div style="margin-bottom: var(--space-6);">
+                    <h3 style="margin-bottom: var(--space-3);">1. Jumlah Penduduk Menurut Agama per Kabupaten/Kota (2025)</h3>
+                    <div class="table-scroll">
+                        <table id="table-pemeluk" class="data-table filterable-table">
+                            <thead>
+                                <tr>
+                                    <th><button type="button" class="sort-btn" data-sort-col="0" data-sort-type="str">Kabupaten / Kota</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="1" data-sort-type="num">Islam</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="2" data-sort-type="num">Katolik</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="3" data-sort-type="num">Protestan</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="4" data-sort-type="num">Hindu</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="5" data-sort-type="num">Budha</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="6" data-sort-type="num">Konghucu</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="7" data-sort-type="num">Kepercayaan</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="8" data-sort-type="num">Total Pemeluk</button></th>
+                                    <th>Kelas Peta</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Jembrana</strong></td>
+                                    <td class="num">88.752</td>
+                                    <td class="num">2.690</td>
+                                    <td class="num">4.225</td>
+                                    <td class="num">234.213</td>
+                                    <td class="num">972</td>
+                                    <td class="num">17</td>
+                                    <td class="num">4</td>
+                                    <td class="num"><strong>330.873</strong></td>
+                                    <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tabanan</strong></td>
+                                    <td class="num">27.424</td>
+                                    <td class="num">2.297</td>
+                                    <td class="num">5.437</td>
+                                    <td class="num">442.425</td>
+                                    <td class="num">2.282</td>
+                                    <td class="num">23</td>
+                                    <td class="num">1</td>
+                                    <td class="num"><strong>479.889</strong></td>
+                                    <td><span class="status-chip chip-green-mid">Sedang</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Badung</strong></td>
+                                    <td class="num">59.274</td>
+                                    <td class="num">12.548</td>
+                                    <td class="num">21.212</td>
+                                    <td class="num">442.425</td>
+                                    <td class="num">4.188</td>
+                                    <td class="num">37</td>
+                                    <td class="num">17</td>
+                                    <td class="num"><strong>539.701</strong></td>
+                                    <td><span class="status-chip chip-green-mid">Sedang</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gianyar</strong></td>
+                                    <td class="num">12.260</td>
+                                    <td class="num">1.552</td>
+                                    <td class="num">2.153</td>
+                                    <td class="num">488.007</td>
+                                    <td class="num">1.222</td>
+                                    <td class="num">57</td>
+                                    <td class="num">24</td>
+                                    <td class="num"><strong>505.275</strong></td>
+                                    <td><span class="status-chip chip-green-mid">Sedang</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Klungkung</strong></td>
+                                    <td class="num">9.764</td>
+                                    <td class="num">257</td>
+                                    <td class="num">645</td>
+                                    <td class="num">213.165</td>
+                                    <td class="num">608</td>
+                                    <td class="num">12</td>
+                                    <td class="num">3</td>
+                                    <td class="num"><strong>224.454</strong></td>
+                                    <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bangli</strong></td>
+                                    <td class="num">2.618</td>
+                                    <td class="num">89</td>
+                                    <td class="num">325</td>
+                                    <td class="num">257.679</td>
+                                    <td class="num">284</td>
+                                    <td class="num">46</td>
+                                    <td class="num">0</td>
+                                    <td class="num"><strong>261.041</strong></td>
+                                    <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Karangasem</strong></td>
+                                    <td class="num">21.476</td>
+                                    <td class="num">321</td>
+                                    <td class="num">728</td>
+                                    <td class="num">516.612</td>
+                                    <td class="num">491</td>
+                                    <td class="num">1</td>
+                                    <td class="num">0</td>
+                                    <td class="num"><strong>539.629</strong></td>
+                                    <td><span class="status-chip chip-green-mid">Sedang</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Buleleng</strong></td>
+                                    <td class="num">78.191</td>
+                                    <td class="num">1.750</td>
+                                    <td class="num">5.576</td>
+                                    <td class="num">741.029</td>
+                                    <td class="num">4.219</td>
+                                    <td class="num">79</td>
+                                    <td class="num">29</td>
+                                    <td class="num"><strong>830.873</strong></td>
+                                    <td><span class="status-chip chip-green-dark">Banyak</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Kota Denpasar</strong></td>
+                                    <td class="num">152.473</td>
+                                    <td class="num">16.499</td>
+                                    <td class="num">36.265</td>
+                                    <td class="num">455.056</td>
+                                    <td class="num">15.696</td>
+                                    <td class="num">353</td>
+                                    <td class="num">41</td>
+                                    <td class="num"><strong>676.383</strong></td>
+                                    <td><span class="status-chip chip-green-dark">Banyak</span></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Provinsi Bali</th>
+                                    <td class="num">452.232</td>
+                                    <td class="num">38.003</td>
+                                    <td class="num">76.566</td>
+                                    <td class="num">3.790.611</td>
+                                    <td class="num">29.962</td>
+                                    <td class="num">625</td>
+                                    <td class="num">119</td>
+                                    <td class="num">4.388.118</td>
+                                    <td>100%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div id="table-pemeluk-empty" class="empty-state" role="status" hidden>
+                            <p>Tidak ditemukan kabupaten/kota untuk kata kunci "<strong data-empty-query></strong>".</p>
+                            <button type="button" class="btn btn-secondary btn-sm" data-reset-table-search>Reset pencarian</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Atribut 2: Tempat Ibadah -->
+                <div style="margin-bottom: var(--space-6);">
+                    <h3 style="margin-bottom: var(--space-3);">2. Banyaknya Tempat Peribadatan per Kabupaten/Kota (2025)</h3>
+                    <p style="font-size: var(--text-xs); color: var(--ink-muted); margin-bottom: var(--space-3);">
+                        Kategori disederhanakan sesuai tahap pengolahan data: Masjid (masjid &amp; musala), Gereja (gereja Protestan), Katolik (katedral, gereja &amp; kapel Katolik), Wihara (wihara, cetya &amp; Tri Dharma), Pura (pura umum), dan Klenteng.
+                    </p>
+                    <div class="table-scroll">
+                        <table id="table-ibadah" class="data-table filterable-table">
+                            <thead>
+                                <tr>
+                                    <th><button type="button" class="sort-btn" data-sort-col="0" data-sort-type="str">Kabupaten / Kota</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="1" data-sort-type="num">Pura</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="2" data-sort-type="num">Masjid &amp; Musala</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="3" data-sort-type="num">Gereja Protestan</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="4" data-sort-type="num">Katolik</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="5" data-sort-type="num">Wihara &amp; Cetya</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="6" data-sort-type="num">Klenteng</button></th>
+                                    <th class="num"><button type="button" class="sort-btn" data-sort-col="7" data-sort-type="num">Total Ibadah</button></th>
+                                    <th>Kelas Peta</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Jembrana</strong></td>
+                                    <td class="num">22</td>
+                                    <td class="num">193</td>
+                                    <td class="num">42</td>
+                                    <td class="num">12</td>
+                                    <td class="num">7</td>
+                                    <td class="num">0</td>
+                                    <td class="num"><strong>276</strong></td>
+                                    <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tabanan</strong></td>
+                                    <td class="num">1.125</td>
+                                    <td class="num">36</td>
+                                    <td class="num">58</td>
+                                    <td class="num">20</td>
+                                    <td class="num">4</td>
+                                    <td class="num">0</td>
+                                    <td class="num"><strong>1.243</strong></td>
+                                    <td><span class="status-chip chip-blue-dark">Banyak</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Badung</strong></td>
+                                    <td class="num">424</td>
+                                    <td class="num">94</td>
+                                    <td class="num">152</td>
+                                    <td class="num">38</td>
+                                    <td class="num">10</td>
+                                    <td class="num">1</td>
+                                    <td class="num"><strong>719</strong></td>
+                                    <td><span class="status-chip chip-blue-mid">Sedang</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gianyar</strong></td>
+                                    <td class="num">886</td>
+                                    <td class="num">19</td>
+                                    <td class="num">26</td>
+                                    <td class="num">4</td>
+                                    <td class="num">3</td>
+                                    <td class="num">0</td>
+                                    <td class="num"><strong>938</strong></td>
+                                    <td><span class="status-chip chip-blue-mid">Sedang</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Klungkung</strong></td>
+                                    <td class="num">414</td>
+                                    <td class="num">17</td>
+                                    <td class="num">10</td>
+                                    <td class="num">2</td>
+                                    <td class="num">2</td>
+                                    <td class="num">1</td>
+                                    <td class="num"><strong>446</strong></td>
+                                    <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bangli</strong></td>
+                                    <td class="num">535</td>
+                                    <td class="num">3</td>
+                                    <td class="num">5</td>
+                                    <td class="num">0</td>
+                                    <td class="num">5</td>
+                                    <td class="num">0</td>
+                                    <td class="num"><strong>548</strong></td>
+                                    <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Karangasem</strong></td>
+                                    <td class="num">782</td>
+                                    <td class="num">68</td>
+                                    <td class="num">5</td>
+                                    <td class="num">2</td>
+                                    <td class="num">1</td>
+                                    <td class="num">0</td>
+                                    <td class="num"><strong>858</strong></td>
+                                    <td><span class="status-chip chip-blue-mid">Sedang</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Buleleng</strong></td>
+                                    <td class="num">481</td>
+                                    <td class="num">209</td>
+                                    <td class="num">65</td>
+                                    <td class="num">6</td>
+                                    <td class="num">17</td>
+                                    <td class="num">0</td>
+                                    <td class="num"><strong>778</strong></td>
+                                    <td><span class="status-chip chip-blue-mid">Sedang</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Kota Denpasar</strong></td>
+                                    <td class="num">83</td>
+                                    <td class="num">154</td>
+                                    <td class="num">201</td>
+                                    <td class="num">13</td>
+                                    <td class="num">21</td>
+                                    <td class="num">2</td>
+                                    <td class="num"><strong class="ratio-highlight-orange">474</strong></td>
+                                    <td><span class="status-chip chip-orange-soft">Sedikit</span></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Provinsi Bali</th>
+                                    <td class="num">4.752</td>
+                                    <td class="num">793</td>
+                                    <td class="num">564</td>
+                                    <td class="num">97</td>
+                                    <td class="num">70</td>
+                                    <td class="num">4</td>
+                                    <td class="num">6.280</td>
+                                    <td>100%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div id="table-ibadah-empty" class="empty-state" role="status" hidden>
+                            <p>Tidak ditemukan kabupaten/kota untuk kata kunci "<strong data-empty-query></strong>".</p>
+                            <button type="button" class="btn btn-secondary btn-sm" data-reset-table-search>Reset pencarian</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collapsible Appendix: BPS & QGIS Attribute Screenshots -->
+                <details id="lampiran" class="appendix-box" data-reveal="editorial">
+                    <summary>Lampiran Sumber Data BPS &amp; Tabel Atribut QGIS (4 Tangkapan Layar Audit Data)</summary>
+                    <div class="appendix-body">
+                        <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: var(--space-4);">
+                            Lampiran ini menyimpan tangkapan layar publikasi asli BPS Provinsi Bali tahun 2025 serta tabel atribut layer QGIS yang digunakan sebagai bukti audit penyusunan basis data spasial (tidak termasuk dalam empat gambar utama naskah ringkas SENS 11).
+                        </p>
+                        <div class="figures-grid">
+                            <figure class="figure-card">
+                                <button type="button" class="figure-trigger" data-full-src="img/sig/gambar6-bps-pemeluk.png" data-full-alt="Tangkapan layar tabel BPS jumlah penduduk menurut agama di Provinsi Bali 2025" data-full-caption="Lampiran A. Tabel BPS Provinsi Bali: Jumlah Penduduk Menurut Agama dan Kabupaten/Kota, 2025.">
+                                    <img src="img/sig/gambar6-bps-pemeluk.png" alt="Tabel BPS jumlah penduduk menurut agama Provinsi Bali 2025" width="1390" height="570" loading="lazy">
+                                </button>
+                                <figcaption class="figure-caption">
+                                    <strong>Lampiran A. Tabel BPS: Pemeluk Agama 2025</strong>
+                                    Sumber angka atribut pemeluk agama (total 4.388.118 jiwa).
+                                </figcaption>
+                            </figure>
+
+                            <figure class="figure-card">
+                                <button type="button" class="figure-trigger" data-full-src="img/sig/gambar7-bps-ibadah.png" data-full-alt="Tangkapan layar tabel BPS banyaknya tempat peribadatan di Provinsi Bali 2025" data-full-caption="Lampiran B. Tabel BPS Provinsi Bali: Banyaknya Tempat Peribadatan Menurut Kabupaten/Kota, 2025.">
+                                    <img src="img/sig/gambar7-bps-ibadah.png" alt="Tabel BPS banyaknya tempat peribadatan Provinsi Bali 2025" width="1773" height="790" loading="lazy">
+                                </button>
+                                <figcaption class="figure-caption">
+                                    <strong>Lampiran B. Tabel BPS: Tempat Peribadatan 2025</strong>
+                                    Sumber rincian jenis tempat ibadah (total 6.280 unit fasilitas publik).
+                                </figcaption>
+                            </figure>
+
+                            <figure class="figure-card">
+                                <button type="button" class="figure-trigger" data-full-src="img/sig/gambar8-atribut-pemeluk.png" data-full-alt="Tangkapan layar tabel atribut QGIS jumlah pemeluk agama per kabupaten/kota" data-full-caption="Lampiran C. Tabel atribut layer poligon QGIS: jumlah pemeluk agama per kabupaten/kota.">
+                                    <img src="img/sig/gambar8-atribut-pemeluk.png" alt="Tabel atribut QGIS jumlah pemeluk agama per kabupaten/kota" width="1125" height="350" loading="lazy">
+                                </button>
+                                <figcaption class="figure-caption">
+                                    <strong>Lampiran C. Tabel Atribut QGIS: Pemeluk Agama</strong>
+                                    Hasil penggabungan atribut pemeluk pada layer poligon LapakGIS.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="figure-card">
+                                <button type="button" class="figure-trigger" data-full-src="img/sig/gambar9-atribut-ibadah.png" data-full-alt="Tangkapan layar tabel atribut QGIS jumlah tempat peribadatan per kabupaten/kota" data-full-caption="Lampiran D. Tabel atribut layer poligon QGIS: jumlah tempat peribadatan per kabupaten/kota.">
+                                    <img src="img/sig/gambar9-atribut-ibadah.png" alt="Tabel atribut QGIS jumlah tempat peribadatan per kabupaten/kota" width="1030" height="350" loading="lazy">
+                                </button>
+                                <figcaption class="figure-caption">
+                                    <strong>Lampiran D. Tabel Atribut QGIS: Tempat Peribadatan</strong>
+                                    Kolom Masjid, Gereja, Katedral, Wihara, Klenteng, Pura, dan Total.
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-title">Analisis Geospasial Tempat Peribadatan dan Pemeluk Agama Bali 2025</div>
+                    <p style="font-size: var(--text-sm); margin-bottom: var(--space-2);">
+                        Ridho Dwiki Zakaria, Bambang Agus Herlambang, S.Kom., M.Kom, dan Ahmad Khoirul Anam, S.Kom.
+                    </p>
+                    <p style="font-size: var(--text-xs); margin-bottom: 0;">
+                        Jurusan Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang.
+                    </p>
+                </div>
+                <div>
+                    <div class="footer-heading">Halaman Atlas</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="peta.html">Peta Interaktif</a></li>
+                        <li><a href="data.html">Data &amp; Statistik</a></li>
+                        <li><a href="metode.html">Metodologi</a></li>
+                        <li><a href="analisis.html">Hasil &amp; Pembahasan</a></li>
+                        <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Publikasi &amp; Unduhan</div>
+                    <ul class="footer-links">
+                        <li><a href="docs/Laporan_Progress_SIG_Bali_2025_SENS.docx" download>Unduh Makalah SENS 11 (DOCX)</a></li>
+                        <li><a href="docs/Presentasi_SENS11_SIG_Bali_2025.pptx" download>Unduh Slide Presentasi SENS 11 (PPTX)</a></li>
+                        <li><a href="tentang.html#referensi">Daftar 26 Referensi Lengkap</a></li>
+                        <li><a href="mailto:ridhodwiki768@gmail.com">ridhodwiki768@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Science and Engineering National Seminar 11 (SENS 11), Semarang, 22 Desember 2026</span>
+                <span>E-ISSN: 2985-3532</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/chart.umd.min.js" defer></script>
+    <script src="js/atlas-app.js" defer></script>
+</body>
+</html>

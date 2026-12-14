@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Analisis Geospasial Tempat Peribadatan dan Pemeluk Agama Bali 2025 | SENS 11</title>
+    <meta name="description" content="Atlas WebGIS pendamping makalah SENS 11: Analisis Geospasial Ketersediaan Tempat Peribadatan dan Pemeluk Agama di Provinsi Bali Tahun 2025.">
+    <meta name="theme-color" content="#04233B">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Atlas SIG Bali 2025 (SENS 11)">
+    <meta property="og:title" content="Analisis Geospasial Tempat Peribadatan dan Pemeluk Agama Bali 2025 | SENS 11">
+    <meta property="og:description" content="Peta koroplet interaktif, rasio per 1.000 pemeluk (Denpasar 0,70 vs Tabanan 2,59), korelasi Pearson r = 0,35, dan arsip makalah SENS 11.">
+    <meta property="og:url" content="https://ridhodwiki.github.io/webgis-bali-2025/">
+    <meta property="og:image" content="https://ridhodwiki.github.io/webgis-bali-2025/img/sig/gambar3-peta-pemeluk-osm.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <div class="pub-strip">
+        <div class="container pub-strip-inner">
+            <div class="pub-strip-venue">
+                <strong>SENS 11</strong>
+                <span>Science and Engineering National Seminar 11, Semarang, 22 Desember 2026</span>
+            </div>
+            <div class="pub-strip-meta">E-ISSN: 2985-3532</div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-link">
+                <img src="img/sig/logo-sens11.png" alt="Logo Science and Engineering National Seminar 11" width="531" height="177" class="brand-logo" fetchpriority="high">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-title">
+                    <span class="brand-name">Atlas SIG Bali</span>
+                    <span class="brand-sub">Data BPS Provinsi Bali 2025</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Navigasi utama">
+                <a href="index.html" class="nav-link" aria-current="page">Beranda</a>
+                <a href="peta.html" class="nav-link">Peta Interaktif</a>
+                <a href="data.html" class="nav-link">Data &amp; Statistik</a>
+                <a href="metode.html" class="nav-link">Metodologi</a>
+                <a href="analisis.html" class="nav-link">Hasil &amp; Pembahasan</a>
+                <a href="tentang.html" class="nav-link">Makalah &amp; Penulis</a>
+            </nav>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span>Menu</span>
+            </button>
+        </div>
+
+        <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navigasi seluler">
+            <ul class="mobile-drawer-list">
+                <li><a href="index.html" aria-current="page">Beranda</a></li>
+                <li><a href="peta.html">Peta Interaktif</a></li>
+                <li><a href="data.html">Data &amp; Statistik</a></li>
+                <li><a href="metode.html">Metodologi</a></li>
+                <li><a href="analisis.html">Hasil &amp; Pembahasan</a></li>
+                <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Editorial Masthead & Live Data Ledger -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div>
+                    <h1 class="hero-title" data-hero="lead">Analisis Geospasial Ketersediaan Tempat Peribadatan dan Pemeluk Agama di Provinsi Bali Tahun 2025</h1>
+                    <p class="hero-lead" data-hero="support">
+                        Pemetaan koroplet sembilan kabupaten/kota Provinsi Bali yang menyandingkan sebaran pemeluk seluruh agama dan fasilitas peribadatan, dilengkapi rasio per 1.000 pemeluk serta koefisien korelasi.
+                    </p>
+                    <div class="author-byline" data-hero="support">
+                        <strong>Ridho Dwiki Zakaria</strong>, <strong>Bambang Agus Herlambang, S.Kom., M.Kom</strong>, dan <strong>Ahmad Khoirul Anam, S.Kom</strong>
+                        <span class="author-affiliation">Jurusan Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang</span>
+                    </div>
+                    <div class="action-row" data-hero="cta">
+                        <a href="#peta-interaktif" class="btn btn-primary">Jelajahi Peta Koroplet</a>
+                        <a href="tentang.html#unduhan" class="btn btn-secondary">Unduh Makalah &amp; Slide SENS 11</a>
+                    </div>
+                </div>
+
+                <aside class="data-ledger" data-hero="carry" aria-label="Ringkasan indikator utama penelitian">
+                    <div class="ledger-head">
+                        <h2>Ringkasan Data Bali 2025</h2>
+                        <span class="ledger-source">BPS Bali <a class="cite" href="tentang.html#ref-1">[1]</a><a class="cite" href="tentang.html#ref-3">[3]</a></span>
+                    </div>
+                    <dl class="ledger-list">
+                        <div class="ledger-item">
+                            <dt>Total pemeluk agama</dt>
+                            <dd data-countup="4388118" data-decimals="0">4.388.118</dd>
+                            <span class="ledger-note">Sekitar 86% beragama Hindu</span>
+                        </div>
+                        <div class="ledger-item">
+                            <dt>Total tempat ibadah</dt>
+                            <dd data-countup="6280" data-decimals="0">6.280</dd>
+                            <span class="ledger-note">Unit fasilitas publik di 9 wilayah</span>
+                        </div>
+                        <div class="ledger-item">
+                            <dt>Rasio seluruh Bali</dt>
+                            <dd data-countup="1.43" data-decimals="2">1,43</dd>
+                            <span class="ledger-note">Unit per 1.000 pemeluk</span>
+                        </div>
+                        <div class="ledger-item">
+                            <dt>Korelasi Pearson</dt>
+                            <dd data-countup="0.35" data-decimals="2" data-prefix="r = ">r = 0,35</dd>
+                            <span class="ledger-note">Positif lemah, belum signifikan (n = 9)</span>
+                        </div>
+                    </dl>
+                    <div class="ledger-anomaly">
+                        <div class="ledger-anomaly-row">
+                            <span>Rasio terendah: Kota Denpasar</span>
+                            <span class="ratio-highlight-orange" data-countup="0.70" data-decimals="2" data-suffix=" / 1.000">0,70 / 1.000</span>
+                        </div>
+                        <div class="ledger-anomaly-row">
+                            <span>Rasio tertinggi: Tabanan</span>
+                            <span class="ratio-highlight-green" data-countup="2.59" data-decimals="2" data-suffix=" / 1.000">2,59 / 1.000</span>
+                        </div>
+                        <div class="ledger-anomaly-row">
+                            <span>Selisih rasio antarwilayah</span>
+                            <span class="tabular"><strong>Sekitar 3,7 kali</strong></span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Abstrak & Kata Kunci -->
+        <section class="section" aria-labelledby="heading-abstrak">
+            <div class="container abstract-grid" data-reveal="editorial">
+                <div>
+                    <h2 id="heading-abstrak" style="font-size: var(--text-xl); color: var(--brand-navy); margin-bottom: var(--space-2);">Abstrak Makalah</h2>
+                    <p style="font-size: var(--text-sm); color: var(--ink-muted);">
+                        Disusun untuk Prosiding Science and Engineering National Seminar 11 (SENS 11), Universitas PGRI Semarang.
+                    </p>
+                    <h3 style="font-size: var(--text-xs); color: var(--ink-primary); margin-top: var(--space-4);">Kata Kunci</h3>
+                    <ul class="keyword-list">
+                        <li>sistem informasi geografis</li>
+                        <li>tempat peribadatan</li>
+                        <li>pemeluk agama</li>
+                        <li>rasio</li>
+                        <li>Provinsi Bali</li>
+                    </ul>
+                </div>
+                <div class="prose">
+                    <p>
+                        Penelitian ini memetakan ketersediaan tempat peribadatan dan jumlah pemeluk agama di sembilan kabupaten/kota Provinsi Bali pada tahun 2025. Data yang digunakan adalah publikasi Badan Pusat Statistik Provinsi Bali, yaitu jumlah penduduk menurut agama <a class="cite" href="tentang.html#ref-1">[1]</a> dan banyaknya tempat peribadatan <a class="cite" href="tentang.html#ref-3">[3]</a>, serta batas administrasi dari LapakGIS <a class="cite" href="tentang.html#ref-20">[20]</a>. Kedua data digabungkan ke dalam sistem informasi geografis <a class="cite" href="tentang.html#ref-4">[4]</a>, lalu disajikan sebagai dua peta koroplet yang dibandingkan secara visual.
+                    </p>
+                    <p>
+                        Analisis diperkuat dengan rasio tempat peribadatan per 1.000 pemeluk dan koefisien korelasi <a class="cite" href="tentang.html#ref-23">[23]</a><a class="cite" href="tentang.html#ref-24">[24]</a>. Hasil pemetaan menunjukkan sebaran tempat peribadatan tidak sebanding dengan sebaran pemeluk. Kota Denpasar menempati urutan kedua jumlah pemeluk, tetapi rasio tempat peribadatannya paling rendah, yaitu 0,70 per 1.000 pemeluk. Tabanan memiliki rasio tertinggi, 2,59 per 1.000 pemeluk, meskipun jumlah pemeluknya lebih sedikit. Rasio seluruh Bali adalah 1,43, sedangkan korelasi Pearson sebesar 0,35 tergolong lemah dan belum signifikan pada sembilan wilayah. Temuan ini dibaca sebagai indikasi awal perencanaan fasilitas ibadah, dengan catatan data belum memuat kapasitas, jangkauan, dan kondisi bangunan.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map Studio -->
+        <section id="peta-interaktif" class="section section-surface" aria-labelledby="heading-peta">
+            <div class="container">
+                <div class="section-header-split" data-reveal="editorial">
+                    <div>
+                        <h2 id="heading-peta">Peta Koroplet Interaktif Provinsi Bali 2025</h2>
+                        <p>
+                            Bandingkan peta jumlah pemeluk agama (hijau) dan peta jumlah tempat peribadatan (biru). Klik poligon kabupaten/kota di dalam peta untuk melihat rincian atribut.
+                        </p>
+                    </div>
+                    <a href="peta.html" class="btn btn-secondary btn-sm">Buka Studio Peta Lengkap</a>
+                </div>
+
+                <div id="webgis-studio" class="map-studio" data-reveal="sheet">
+                    <div class="map-toolbar">
+                        <div class="map-tabs" role="tablist" aria-label="Pilih layer peta koroplet">
+                            <button type="button" id="tab-map-pemeluk" class="map-tab tab-green" role="tab" aria-selected="true" aria-controls="map-single-pane">
+                                <span class="swatch-dot" style="background: var(--map-green-dark);" aria-hidden="true"></span>
+                                Peta Pemeluk Agama
+                            </button>
+                            <button type="button" id="tab-map-ibadah" class="map-tab tab-blue" role="tab" aria-selected="false" tabindex="-1" aria-controls="map-single-pane">
+                                <span class="swatch-dot" style="background: var(--map-blue-dark);" aria-hidden="true"></span>
+                                Peta Tempat Peribadatan
+                            </button>
+                            <button type="button" id="tab-map-split" class="map-tab tab-split" role="tab" aria-selected="false" tabindex="-1" aria-controls="map-split-pane">
+                                Bandingkan Berdampingan
+                            </button>
+                        </div>
+                        <div class="map-actions">
+                            <button type="button" id="btn-map-fit" class="btn btn-secondary btn-sm" title="Sesuaikan zoom ke seluruh batas Provinsi Bali">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+                                <span>Fit to Layer</span>
+                            </button>
+                            <button type="button" id="btn-map-fullscreen" class="btn btn-secondary btn-sm" aria-pressed="false">Layar Penuh</button>
+                        </div>
+                    </div>
+
+                    <div id="map-single-pane" class="map-stage" role="tabpanel">
+                        <div id="map-loading-state" class="map-loading" role="status" aria-live="polite">
+                            <span>Memuat layer peta interaktif Provinsi Bali...</span>
+                        </div>
+                        <iframe id="webgis-main-iframe" class="map-iframe" src="maps/pemeluk-agama/map.html" width="1200" height="560" title="Peta koroplet interaktif jumlah pemeluk agama dan tempat peribadatan Provinsi Bali 2025"></iframe>
+                    </div>
+
+                    <div id="map-split-pane" class="map-split-grid" role="tabpanel" hidden>
+                        <div class="map-split-pane">
+                            <div class="map-pane-label pane-green">
+                                <span>Gambar 3: Jumlah Pemeluk Agama 2025</span>
+                                <span>3 kelas absolut</span>
+                            </div>
+                            <iframe class="map-iframe" data-src="maps/pemeluk-agama/map.html" width="600" height="560" title="Peta jumlah pemeluk agama Provinsi Bali 2025"></iframe>
+                        </div>
+                        <div class="map-split-pane">
+                            <div class="map-pane-label pane-blue">
+                                <span>Gambar 2: Jumlah Tempat Peribadatan 2025</span>
+                                <span>3 kelas absolut</span>
+                            </div>
+                            <iframe class="map-iframe" data-src="maps/tempat-ibadah/map.html" width="600" height="560" title="Peta jumlah tempat peribadatan Provinsi Bali 2025"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Exact SENS 11 Class Boundaries -->
+                    <div class="map-legend-bar">
+                        <div id="legend-pemeluk" class="legend-group">
+                            <span class="legend-title">Batas kelas pemeluk (jiwa):</span>
+                            <span class="legend-key"><span class="legend-swatch" style="background: var(--map-green-light);" aria-hidden="true"></span>Sedikit: &le; 330.873</span>
+                            <span class="legend-key"><span class="legend-swatch" style="background: var(--map-green-mid);" aria-hidden="true"></span>Sedang: 330.874 - 539.701</span>
+                            <span class="legend-key"><span class="legend-swatch" style="background: var(--map-green-dark);" aria-hidden="true"></span>Banyak: &gt; 539.701</span>
+                        </div>
+                        <div id="legend-ibadah" class="legend-group" hidden>
+                            <span class="legend-title">Batas kelas tempat ibadah (unit):</span>
+                            <span class="legend-key"><span class="legend-swatch" style="background: var(--map-blue-light);" aria-hidden="true"></span>Sedikit: &le; 548</span>
+                            <span class="legend-key"><span class="legend-swatch" style="background: var(--map-blue-soft);" aria-hidden="true"></span>Sedang: 549 - 938</span>
+                            <span class="legend-key"><span class="legend-swatch" style="background: var(--map-blue-dark);" aria-hidden="true"></span>Banyak: &gt; 938</span>
+                        </div>
+                        <span>Batas: LapakGIS (Juli 2026) <a class="cite" href="tentang.html#ref-20">[20]</a></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ratio Chart (Exact SENS 11 Gambar 4) + Findings -->
+        <section id="rasio-section" class="section" aria-labelledby="heading-rasio">
+            <div class="container">
+                <div class="section-header-split">
+                    <div>
+                        <h2 id="heading-rasio">Rasio Tempat Peribadatan per 1.000 Pemeluk</h2>
+                        <p>
+                            Dihitung dengan rumus <span class="mono">R<sub>i</sub> = T<sub>i</sub> / P<sub>i</sub> &times; 1.000</span>. Warna mengikuti Gambar 4 makalah SENS 11: oranye untuk terendah, biru untuk tertinggi kedua dan ketiga, abu-abu untuk rata-rata Bali.
+                        </p>
+                    </div>
+                    <a href="analisis.html" class="btn btn-secondary btn-sm">Baca Pembahasan Lengkap</a>
+                </div>
+
+                <div class="split-ratio-grid">
+                    <div class="chart-panel" data-reveal="sheet">
+                        <h3>Perbandingan Rasio 9 Kabupaten/Kota terhadap Rata-rata Bali (1,43)</h3>
+                        <p class="chart-subtitle">Diurutkan menurun dari rasio tertinggi (Tabanan) hingga terendah (Kota Denpasar)</p>
+                        <div class="chart-box">
+                            <canvas id="chartRasioBali" aria-label="Grafik batang horizontal rasio tempat peribadatan per 1.000 pemeluk di Provinsi Bali 2025" role="img"></canvas>
+                        </div>
+                        <p class="chart-caption">
+                            Sumber: Perhitungan penulis dari publikasi BPS Provinsi Bali tahun 2025 <a class="cite" href="tentang.html#ref-1">[1]</a><a class="cite" href="tentang.html#ref-3">[3]</a>.
+                        </p>
+                    </div>
+
+                    <div class="finding-stack" data-stagger="wave">
+                        <article class="finding-item tone-orange" data-reveal="editorial">
+                            <div class="finding-meta">
+                                <span class="finding-tag">Rasio terendah di Bali</span>
+                                <span class="finding-stat">0,70</span>
+                            </div>
+                            <h3>Kota Denpasar</h3>
+                            <p>
+                                Menampung 676.383 pemeluk (urutan kedua di Bali), namun hanya tercatat 474 tempat ibadah. Rasionya sekitar setengah dari rata-rata Provinsi Bali (1,43).
+                            </p>
+                        </article>
+
+                        <article class="finding-item tone-green" data-reveal="editorial">
+                            <div class="finding-meta">
+                                <span class="finding-tag">Rasio tertinggi di Bali</span>
+                                <span class="finding-stat">2,59</span>
+                            </div>
+                            <h3>Kabupaten Tabanan</h3>
+                            <p>
+                                Memiliki 1.243 tempat ibadah (terbanyak dan satu-satunya di kelas banyak) untuk 479.889 pemeluk, menghasilkan selisih sekitar 3,7 kali dibanding Kota Denpasar.
+                            </p>
+                        </article>
+
+                        <article class="finding-item tone-blue" data-reveal="editorial">
+                            <div class="finding-meta">
+                                <span class="finding-tag">Tertinggi kedua dan ketiga</span>
+                                <span class="finding-stat">2,10 &amp; 1,99</span>
+                            </div>
+                            <h3>Bangli dan Klungkung</h3>
+                            <p>
+                                Keduanya masuk kelas sedikit pada jumlah pemeluk, namun memiliki rasio jauh di atas rata-rata provinsi karena jumlah pura umum relatif tinggi terhadap populasi.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Matrix Table -->
+        <section class="section section-surface" aria-labelledby="heading-matriks">
+            <div class="container">
+                <div class="section-header-split">
+                    <div>
+                        <h2 id="heading-matriks">Matriks Perbandingan Sembilan Kabupaten/Kota (2025)</h2>
+                        <p>Ringkasan jumlah pemeluk, jumlah tempat peribadatan, klasifikasi peta koroplet, dan rasio per 1.000 pemeluk.</p>
+                    </div>
+                    <a href="data.html" class="btn btn-secondary btn-sm">Lihat Rincian Agama &amp; Unduh CSV</a>
+                </div>
+
+                <div class="table-scroll" data-reveal="editorial" data-ratio-bars>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Kabupaten / Kota</th>
+                                <th class="num">Pemeluk (P<sub>i</sub>)</th>
+                                <th>Kelas Pemeluk</th>
+                                <th class="num">Tempat Ibadah (T<sub>i</sub>)</th>
+                                <th>Kelas Ibadah</th>
+                                <th>Rasio (R<sub>i</sub>)</th>
+                                <th>Pola Ruang</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Kota Denpasar</strong></td>
+                                <td class="num">676.383</td>
+                                <td><span class="status-chip chip-green-dark">Banyak</span></td>
+                                <td class="num">474</td>
+                                <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                <td>
+                                    <span class="ratio-meter">
+                                        <span class="ratio-highlight-orange">0,70</span>
+                                        <span class="ratio-track" aria-hidden="true"><span class="ratio-fill is-orange" style="width: 27%;"></span></span>
+                                    </span>
+                                </td>
+                                <td><span class="status-chip chip-orange-soft">Beban tinggi, fasilitas sedikit</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tabanan</strong></td>
+                                <td class="num">479.889</td>
+                                <td><span class="status-chip chip-green-mid">Sedang</span></td>
+                                <td class="num">1.243</td>
+                                <td><span class="status-chip chip-blue-dark">Banyak</span></td>
+                                <td>
+                                    <span class="ratio-meter">
+                                        <span class="ratio-highlight-green">2,59</span>
+                                        <span class="ratio-track" aria-hidden="true"><span class="ratio-fill" style="width: 100%;"></span></span>
+                                    </span>
+                                </td>
+                                <td>Fasilitas relatif melimpah</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bangli</strong></td>
+                                <td class="num">261.041</td>
+                                <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                <td class="num">548</td>
+                                <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                <td>
+                                    <span class="ratio-meter">
+                                        <span class="ratio-highlight-blue">2,10</span>
+                                        <span class="ratio-track" aria-hidden="true"><span class="ratio-fill is-blue" style="width: 81%;"></span></span>
+                                    </span>
+                                </td>
+                                <td>Rasio tertinggi kedua</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Klungkung</strong></td>
+                                <td class="num">224.454</td>
+                                <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                <td class="num">446</td>
+                                <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                <td>
+                                    <span class="ratio-meter">
+                                        <span class="ratio-highlight-blue">1,99</span>
+                                        <span class="ratio-track" aria-hidden="true"><span class="ratio-fill is-blue" style="width: 77%;"></span></span>
+                                    </span>
+                                </td>
+                                <td>Rasio tertinggi ketiga</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gianyar</strong></td>
+                                <td class="num">505.275</td>
+                                <td><span class="status-chip chip-green-mid">Sedang</span></td>
+                                <td class="num">938</td>
+                                <td><span class="status-chip chip-blue-mid">Sedang</span></td>
+                                <td>
+                                    <span class="ratio-meter">
+                                        <span>1,86</span>
+                                        <span class="ratio-track" aria-hidden="true"><span class="ratio-fill" style="width: 72%;"></span></span>
+                                    </span>
+                                </td>
+                                <td>Selaras di kelas sedang</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Karangasem</strong></td>
+                                <td class="num">539.629</td>
+                                <td><span class="status-chip chip-green-mid">Sedang</span></td>
+                                <td class="num">858</td>
+                                <td><span class="status-chip chip-blue-mid">Sedang</span></td>
+                                <td>
+                                    <span class="ratio-meter">
+                                        <span>1,59</span>
+                                        <span class="ratio-track" aria-hidden="true"><span class="ratio-fill" style="width: 61%;"></span></span>
+                                    </span>
+                                </td>
+                                <td>Selaras di kelas sedang</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Badung</strong></td>
+                                <td class="num">539.701</td>
+                                <td><span class="status-chip chip-green-mid">Sedang</span></td>
+                                <td class="num">719</td>
+                                <td><span class="status-chip chip-blue-mid">Sedang</span></td>
+                                <td>
+                                    <span class="ratio-meter">
+                                        <span>1,33</span>
+                                        <span class="ratio-track" aria-hidden="true"><span class="ratio-fill" style="width: 51%;"></span></span>
+                                    </span>
+                                </td>
+                                <td>Selaras di kelas sedang</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Buleleng</strong></td>
+                                <td class="num">830.873</td>
+                                <td><span class="status-chip chip-green-dark">Banyak</span></td>
+                                <td class="num">778</td>
+                                <td><span class="status-chip chip-blue-mid">Sedang</span></td>
+                                <td>
+                                    <span class="ratio-meter">
+                                        <span>0,94</span>
+                                        <span class="ratio-track" aria-hidden="true"><span class="ratio-fill" style="width: 36%;"></span></span>
+                                    </span>
+                                </td>
+                                <td>Pemeluk terbanyak, fasilitas sedang</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jembrana</strong></td>
+                                <td class="num">330.873</td>
+                                <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                <td class="num">276</td>
+                                <td><span class="status-chip chip-neutral">Sedikit</span></td>
+                                <td>
+                                    <span class="ratio-meter">
+                                        <span>0,83</span>
+                                        <span class="ratio-track" aria-hidden="true"><span class="ratio-fill" style="width: 32%;"></span></span>
+                                    </span>
+                                </td>
+                                <td>Rendah di kedua parameter</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Provinsi Bali (9 Wilayah)</th>
+                                <td class="num">4.388.118</td>
+                                <td>Semua agama</td>
+                                <td class="num">6.280</td>
+                                <td>Fasilitas publik</td>
+                                <td>1,43</td>
+                                <td>Rata-rata provinsi</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Official Figures from SENS 11 Paper -->
+        <section class="section" aria-labelledby="heading-gambar">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="heading-gambar">Dokumentasi Resmi Makalah SENS 11 (Gambar 1 sampai Gambar 4)</h2>
+                    <p>Pilih gambar untuk memperbesar pratinjau penuh menggunakan modal yang dapat ditutup dengan tombol Escape.</p>
+                </div>
+
+                <div class="figures-grid" data-stagger="wave">
+                    <figure class="figure-card" data-reveal="sheet">
+                        <button type="button" class="figure-trigger" data-full-src="img/sig/gambar3-peta-pemeluk-osm.png" data-full-alt="Gambar 3. Peta tematik total jumlah pemeluk agama Provinsi Bali 2025 dengan basemap OpenStreetMap" data-full-caption="Gambar 3. Peta tematik total jumlah pemeluk agama per kabupaten/kota di Provinsi Bali tahun 2025 (hijau).">
+                            <img src="img/sig/gambar3-peta-pemeluk-osm.png" alt="Gambar 3. Peta tematik jumlah pemeluk agama Provinsi Bali 2025 berwarna hijau" width="970" height="840" loading="lazy">
+                        </button>
+                        <figcaption class="figure-caption">
+                            <strong>Gambar 3. Peta tematik total jumlah pemeluk agama (2025)</strong>
+                            Tangkapan peta interaktif WebGIS Bali dengan batas kelas &le; 330.873, 330.874 - 539.701, dan &gt; 539.701 pemeluk.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="figure-card" data-reveal="sheet">
+                        <button type="button" class="figure-trigger" data-full-src="img/sig/gambar2-peta-ibadah-osm.png" data-full-alt="Gambar 2. Peta tematik total jumlah tempat peribadatan Provinsi Bali 2025 dengan basemap OpenStreetMap" data-full-caption="Gambar 2. Peta tematik total jumlah tempat peribadatan per kabupaten/kota di Provinsi Bali tahun 2025 (biru).">
+                            <img src="img/sig/gambar2-peta-ibadah-osm.png" alt="Gambar 2. Peta tematik jumlah tempat peribadatan Provinsi Bali 2025 berwarna biru" width="970" height="840" loading="lazy">
+                        </button>
+                        <figcaption class="figure-caption">
+                            <strong>Gambar 2. Peta tematik total jumlah tempat peribadatan (2025)</strong>
+                            Tangkapan peta interaktif WebGIS Bali dengan batas kelas &le; 548, 549 - 938, dan &gt; 938 unit fasilitas.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="figure-card" data-reveal="sheet">
+                        <button type="button" class="figure-trigger" data-full-src="img/sig/gambar4-grafik-rasio.png" data-full-alt="Gambar 4. Grafik batang rasio tempat peribadatan per 1.000 pemeluk di sembilan kabupaten/kota Provinsi Bali 2025" data-full-caption="Gambar 4. Rasio tempat peribadatan per 1.000 pemeluk di sembilan kabupaten/kota Provinsi Bali tahun 2025.">
+                            <img src="img/sig/gambar4-grafik-rasio.png" alt="Gambar 4. Grafik rasio tempat peribadatan per 1.000 pemeluk Provinsi Bali 2025" width="1280" height="760" loading="lazy">
+                        </button>
+                        <figcaption class="figure-caption">
+                            <strong>Gambar 4. Rasio tempat peribadatan per 1.000 pemeluk (2025)</strong>
+                            Oranye: terendah (Kota Denpasar 0,70); biru: tertinggi kedua dan ketiga (Bangli 2,10 dan Klungkung 1,99); abu-abu: rata-rata Bali (1,43).
+                        </figcaption>
+                    </figure>
+
+                    <figure class="figure-card" data-reveal="sheet">
+                        <button type="button" class="figure-trigger" data-full-src="img/sig/gambar1-alur-penelitian.png" data-full-alt="Gambar 1. Diagram alur enam tahapan penelitian SIG" data-full-caption="Gambar 1. Alur tahapan penelitian dari pengumpulan data BPS hingga interpretasi hasil.">
+                            <img src="img/sig/gambar1-alur-penelitian.png" alt="Gambar 1. Diagram alur enam tahapan penelitian SIG" width="1043" height="543" loading="lazy">
+                        </button>
+                        <figcaption class="figure-caption">
+                            <strong>Gambar 1. Alur tahapan penelitian</strong>
+                            Enam tahap pengolahan SIG: pengumpulan data, pengolahan kategori, input QGIS, klasifikasi 3 kelas, analisis rasio/korelasi, dan interpretasi.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-title">Analisis Geospasial Tempat Peribadatan dan Pemeluk Agama Bali 2025</div>
+                    <p style="font-size: var(--text-sm); margin-bottom: var(--space-2);">
+                        Ridho Dwiki Zakaria, Bambang Agus Herlambang, S.Kom., M.Kom, dan Ahmad Khoirul Anam, S.Kom.
+                    </p>
+                    <p style="font-size: var(--text-xs); margin-bottom: 0;">
+                        Jurusan Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang.<br>
+                        Gedung Pusat Lantai 3, Kampus 1 Jl. Sidodadi Timur 24, Semarang.
+                    </p>
+                </div>
+                <div>
+                    <div class="footer-heading">Halaman Atlas</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="peta.html">Peta Interaktif</a></li>
+                        <li><a href="data.html">Data &amp; Statistik</a></li>
+                        <li><a href="metode.html">Metodologi</a></li>
+                        <li><a href="analisis.html">Hasil &amp; Pembahasan</a></li>
+                        <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Publikasi &amp; Unduhan</div>
+                    <ul class="footer-links">
+                        <li><a href="docs/Laporan_Progress_SIG_Bali_2025_SENS.docx" download>Unduh Makalah SENS 11 (DOCX)</a></li>
+                        <li><a href="docs/Presentasi_SENS11_SIG_Bali_2025.pptx" download>Unduh Slide Presentasi SENS 11 (PPTX)</a></li>
+                        <li><a href="tentang.html#referensi">Daftar 26 Referensi Lengkap</a></li>
+                        <li><a href="mailto:ridhodwiki768@gmail.com">ridhodwiki768@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Science and Engineering National Seminar 11 (SENS 11), Semarang, 22 Desember 2026</span>
+                <span>E-ISSN: 2985-3532</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/chart.umd.min.js" defer></script>
+    <script src="js/atlas-app.js" defer></script>
+</body>
+</html>

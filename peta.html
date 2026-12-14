@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Studio Peta Interaktif | Atlas SIG Bali 2025 (SENS 11)</title>
+    <meta name="description" content="Studio WebGIS interaktif untuk membandingkan peta koroplet pemeluk agama dan tempat peribadatan sembilan kabupaten/kota Provinsi Bali tahun 2025.">
+    <meta name="theme-color" content="#04233B">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Atlas SIG Bali 2025 (SENS 11)">
+    <meta property="og:title" content="Studio Peta Interaktif | Atlas SIG Bali 2025 (SENS 11)">
+    <meta property="og:description" content="Eksplorasi interaktif peta pemeluk agama dan tempat peribadatan Bali 2025 dengan mode berdampingan, auto-zoom kabupaten/kota, dan Fit to Layer.">
+    <meta property="og:url" content="https://ridhodwiki.github.io/webgis-bali-2025/peta.html">
+    <meta property="og:image" content="https://ridhodwiki.github.io/webgis-bali-2025/img/sig/gambar2-peta-ibadah-osm.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <div class="pub-strip">
+        <div class="container-wide pub-strip-inner">
+            <div class="pub-strip-venue">
+                <strong>SENS 11</strong>
+                <span>Science and Engineering National Seminar 11, Semarang, 22 Desember 2026</span>
+            </div>
+            <div class="pub-strip-meta">E-ISSN: 2985-3532</div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container-wide header-inner">
+            <a href="index.html" class="brand-link">
+                <img src="img/sig/logo-sens11.png" alt="Logo Science and Engineering National Seminar 11" width="531" height="177" class="brand-logo" fetchpriority="high">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-title">
+                    <span class="brand-name">Atlas SIG Bali</span>
+                    <span class="brand-sub">Studio Peta Interaktif</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Navigasi utama">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="peta.html" class="nav-link" aria-current="page">Peta Interaktif</a>
+                <a href="data.html" class="nav-link">Data &amp; Statistik</a>
+                <a href="metode.html" class="nav-link">Metodologi</a>
+                <a href="analisis.html" class="nav-link">Hasil &amp; Pembahasan</a>
+                <a href="tentang.html" class="nav-link">Makalah &amp; Penulis</a>
+            </nav>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span>Menu</span>
+            </button>
+        </div>
+
+        <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navigasi seluler">
+            <ul class="mobile-drawer-list">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="peta.html" aria-current="page">Peta Interaktif</a></li>
+                <li><a href="data.html">Data &amp; Statistik</a></li>
+                <li><a href="metode.html">Metodologi</a></li>
+                <li><a href="analisis.html">Hasil &amp; Pembahasan</a></li>
+                <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="page-masthead">
+            <div class="container-wide">
+                <nav class="breadcrumb-trail" aria-label="Jalur halaman">
+                    <a href="index.html">Beranda</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Peta Interaktif</span>
+                </nav>
+                <h1 data-hero="lead">Studio Peta Koroplet Provinsi Bali 2025</h1>
+                <p class="lead" data-hero="support">
+                    Eksplorasi layer batas administrasi sembilan kabupaten/kota hasil olahan QGIS dan qgis2web OpenLayers. Pilih wilayah di bawah untuk inspeksi cepat, atau klik langsung poligon pada peta.
+                </p>
+                <div class="masthead-rule" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container-wide workbench-grid">
+                <div>
+                    <!-- Quick Regency Inspector -->
+                    <div class="regency-bar" data-reveal="editorial" aria-label="Inspektur cepat sembilan kabupaten/kota Bali">
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2);">
+                            <h2 style="font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 700;">Inspektur Cepat Sembilan Kabupaten/Kota</h2>
+                            <span style="font-size: var(--text-xs); color: var(--ink-muted);">Klik wilayah untuk zoom otomatis pada peta · angka = rasio per 1.000 pemeluk</span>
+                        </div>
+                        <div class="regency-chips">
+                            <button type="button" class="regency-chip is-anomaly" data-regency="Kota Denpasar" aria-pressed="true">Kota Denpasar (0,70)</button>
+                            <button type="button" class="regency-chip" data-regency="Tabanan" aria-pressed="false">Tabanan (2,59)</button>
+                            <button type="button" class="regency-chip" data-regency="Bangli" aria-pressed="false">Bangli (2,10)</button>
+                            <button type="button" class="regency-chip" data-regency="Klungkung" aria-pressed="false">Klungkung (1,99)</button>
+                            <button type="button" class="regency-chip" data-regency="Gianyar" aria-pressed="false">Gianyar (1,86)</button>
+                            <button type="button" class="regency-chip" data-regency="Karangasem" aria-pressed="false">Karangasem (1,59)</button>
+                            <button type="button" class="regency-chip" data-regency="Badung" aria-pressed="false">Badung (1,33)</button>
+                            <button type="button" class="regency-chip" data-regency="Buleleng" aria-pressed="false">Buleleng (0,94)</button>
+                            <button type="button" class="regency-chip" data-regency="Jembrana" aria-pressed="false">Jembrana (0,83)</button>
+                        </div>
+
+                        <div class="regency-readout" aria-live="polite">
+                            <div>
+                                <h3 id="rq-name" style="margin-bottom: 0.25rem;">Kota Denpasar</h3>
+                                <p id="rq-note" style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 0.4rem;">
+                                    Pemeluk terbanyak kedua di Bali namun rasio terendah (0,70 per 1.000 pemeluk), setengah dari rata-rata provinsi (1,43).
+                                </p>
+                                <p id="rq-detail" style="font-size: var(--text-xs); color: var(--ink-muted); margin-bottom: 0;">
+                                    Pura 83, Masjid/Musala 154, Gereja 201, Katolik 13, Wihara 21, Klenteng 2
+                                </p>
+                            </div>
+                            <div class="readout-metrics">
+                                <div class="readout-metric">
+                                    <span>Pemeluk (P<sub>i</sub>)</span>
+                                    <strong id="rq-pemeluk">676.383</strong>
+                                </div>
+                                <div class="readout-metric">
+                                    <span>Tempat Ibadah (T<sub>i</sub>)</span>
+                                    <strong id="rq-ibadah">474 unit</strong>
+                                </div>
+                                <div class="readout-metric">
+                                    <span>Rasio / 1.000</span>
+                                    <strong id="rq-rasio" class="ratio-highlight-orange">0,70</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-3); margin-bottom: 0;">
+                            Pola wilayah: <strong id="rq-pola" style="color: var(--ink-primary);">Beban pemeluk tinggi, fasilitas relatif sedikit</strong>
+                        </p>
+                    </div>
+
+                    <!-- Main Map Studio -->
+                    <div id="webgis-studio" class="map-studio" data-reveal="sheet">
+                        <div class="map-toolbar">
+                            <div class="map-tabs" role="tablist" aria-label="Pilih mode tampilan peta">
+                                <button type="button" id="tab-map-pemeluk" class="map-tab tab-green" role="tab" aria-selected="true" aria-controls="map-single-pane">
+                                    <span class="swatch-dot" style="background: var(--map-green-dark);" aria-hidden="true"></span>
+                                    Peta Pemeluk Agama
+                                </button>
+                                <button type="button" id="tab-map-ibadah" class="map-tab tab-blue" role="tab" aria-selected="false" tabindex="-1" aria-controls="map-single-pane">
+                                    <span class="swatch-dot" style="background: var(--map-blue-dark);" aria-hidden="true"></span>
+                                    Peta Tempat Peribadatan
+                                </button>
+                                <button type="button" id="tab-map-split" class="map-tab tab-split" role="tab" aria-selected="false" tabindex="-1" aria-controls="map-split-pane">
+                                    Mode Berdampingan
+                                </button>
+                            </div>
+                            <div class="map-actions">
+                                <button type="button" id="btn-map-fit" class="btn btn-secondary btn-sm" title="Sesuaikan zoom ke seluruh batas Provinsi Bali">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+                                    <span>Fit to Layer</span>
+                                </button>
+                                <button type="button" id="btn-map-fullscreen" class="btn btn-secondary btn-sm" aria-pressed="false">Layar Penuh</button>
+                            </div>
+                        </div>
+
+                        <div id="map-single-pane" class="map-stage" role="tabpanel">
+                            <div id="map-loading-state" class="map-loading" role="status" aria-live="polite">
+                                <span>Memuat peta interaktif OpenLayers...</span>
+                            </div>
+                            <iframe id="webgis-main-iframe" class="map-iframe map-iframe-tall" src="maps/pemeluk-agama/map.html" width="1020" height="640" title="Studio peta interaktif Provinsi Bali 2025"></iframe>
+                        </div>
+
+                        <div id="map-split-pane" class="map-split-grid" role="tabpanel" hidden>
+                            <div class="map-split-pane">
+                                <div class="map-pane-label pane-green">
+                                    <span>Jumlah Pemeluk Agama 2025</span>
+                                    <span>Gradasi hijau</span>
+                                </div>
+                                <iframe class="map-iframe map-iframe-tall" data-src="maps/pemeluk-agama/map.html" width="510" height="640" title="Peta pemeluk agama 2025"></iframe>
+                            </div>
+                            <div class="map-split-pane">
+                                <div class="map-pane-label pane-blue">
+                                    <span>Jumlah Tempat Peribadatan 2025</span>
+                                    <span>Gradasi biru</span>
+                                </div>
+                                <iframe class="map-iframe map-iframe-tall" data-src="maps/tempat-ibadah/map.html" width="510" height="640" title="Peta tempat peribadatan 2025"></iframe>
+                            </div>
+                        </div>
+
+                        <div class="map-legend-bar">
+                            <div id="legend-pemeluk" class="legend-group">
+                                <span class="legend-title">Batas kelas pemeluk (jiwa):</span>
+                                <span class="legend-key"><span class="legend-swatch" style="background: var(--map-green-light);" aria-hidden="true"></span>Sedikit: &le; 330.873</span>
+                                <span class="legend-key"><span class="legend-swatch" style="background: var(--map-green-mid);" aria-hidden="true"></span>Sedang: 330.874 - 539.701</span>
+                                <span class="legend-key"><span class="legend-swatch" style="background: var(--map-green-dark);" aria-hidden="true"></span>Banyak: &gt; 539.701</span>
+                            </div>
+                            <div id="legend-ibadah" class="legend-group" hidden>
+                                <span class="legend-title">Batas kelas tempat ibadah (unit):</span>
+                                <span class="legend-key"><span class="legend-swatch" style="background: var(--map-blue-light);" aria-hidden="true"></span>Sedikit: &le; 548</span>
+                                <span class="legend-key"><span class="legend-swatch" style="background: var(--map-blue-soft);" aria-hidden="true"></span>Sedang: 549 - 938</span>
+                                <span class="legend-key"><span class="legend-swatch" style="background: var(--map-blue-dark);" aria-hidden="true"></span>Banyak: &gt; 938</span>
+                            </div>
+                            <span>Sumber data: BPS Bali 2025 <a class="cite" href="tentang.html#ref-1">[1]</a><a class="cite" href="tentang.html#ref-3">[3]</a></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Metadata Rail -->
+                <aside style="display: flex; flex-direction: column; gap: var(--space-4);" data-stagger="wave" aria-label="Metadata spasial dan catatan pembacaan">
+                    <div class="panel" data-reveal="editorial">
+                        <h3>Metadata Peta (Tabel 1)</h3>
+                        <dl class="notation-list" style="grid-template-columns: minmax(0, 1fr); gap: 0.65rem;">
+                            <div>
+                                <dt style="font-family: var(--font-sans); font-size: var(--text-xs); color: var(--ink-muted);">Data spasial (poligon)</dt>
+                                <dd>Layer <span class="mono" style="font-size: 0.8em;">BATAS_KABKOTA_AR</span> edisi Juli 2026, LapakGIS.com <a class="cite" href="tentang.html#ref-20">[20]</a></dd>
+                            </div>
+                            <div>
+                                <dt style="font-family: var(--font-sans); font-size: var(--text-xs); color: var(--ink-muted);">Data nonspasial (2025)</dt>
+                                <dd>BPS Provinsi Bali: penduduk menurut agama <a class="cite" href="tentang.html#ref-1">[1]</a> dan banyaknya tempat peribadatan <a class="cite" href="tentang.html#ref-3">[3]</a></dd>
+                            </div>
+                            <div>
+                                <dt style="font-family: var(--font-sans); font-size: var(--text-xs); color: var(--ink-muted);">Klasifikasi &amp; perangkat</dt>
+                                <dd>Simbologi <em>Graduated</em> 3 kelas absolut di QGIS <a class="cite" href="tentang.html#ref-4">[4]</a><a class="cite" href="tentang.html#ref-21">[21]</a>, diekspor ke OpenLayers (qgis2web)</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="panel" data-reveal="editorial">
+                        <h3>Cara Membaca Peta</h3>
+                        <ul class="clean-list">
+                            <li>Gunakan tombol <strong>+</strong> / <strong>-</strong> atau gulir tetikus untuk memperbesar wilayah termasuk Nusa Penida (Klungkung). Klik <strong>Fit to Layer</strong> atau ikon target di bawah <strong>-</strong> untuk memusatkan kembali seluruh Provinsi Bali.</li>
+                            <li>Klik poligon wilayah mana pun untuk membuka jendela pop-up tabel atribut QGIS.</li>
+                            <li>Warna gelap pada peta menunjukkan jumlah unit absolut lebih besar, bukan penilaian mutlak kecukupan layanan.</li>
+                            <li>Tekan tombol <strong>Escape</strong> kapan saja untuk keluar dari mode layar penuh.</li>
+                        </ul>
+                    </div>
+
+                    <div class="finding-item tone-orange" data-reveal="editorial">
+                        <div class="finding-meta">
+                            <span class="finding-tag">Kontras utama</span>
+                            <span class="finding-stat">0,70 vs 2,59</span>
+                        </div>
+                        <h3>Denpasar vs Tabanan</h3>
+                        <p>
+                            Di peta pemeluk, Kota Denpasar tampil hijau gelap (&gt; 539.701), tetapi di peta tempat ibadah tampil paling terang (&le; 548). Bandingkan langsung memakai <strong>Mode Berdampingan</strong>.
+                        </p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container-wide">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-title">Analisis Geospasial Tempat Peribadatan dan Pemeluk Agama Bali 2025</div>
+                    <p style="font-size: var(--text-sm); margin-bottom: var(--space-2);">
+                        Ridho Dwiki Zakaria, Bambang Agus Herlambang, S.Kom., M.Kom, dan Ahmad Khoirul Anam, S.Kom.
+                    </p>
+                    <p style="font-size: var(--text-xs); margin-bottom: 0;">
+                        Jurusan Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang.
+                    </p>
+                </div>
+                <div>
+                    <div class="footer-heading">Halaman Atlas</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="peta.html">Peta Interaktif</a></li>
+                        <li><a href="data.html">Data &amp; Statistik</a></li>
+                        <li><a href="metode.html">Metodologi</a></li>
+                        <li><a href="analisis.html">Hasil &amp; Pembahasan</a></li>
+                        <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Publikasi &amp; Unduhan</div>
+                    <ul class="footer-links">
+                        <li><a href="docs/Laporan_Progress_SIG_Bali_2025_SENS.docx" download>Unduh Makalah SENS 11 (DOCX)</a></li>
+                        <li><a href="docs/Presentasi_SENS11_SIG_Bali_2025.pptx" download>Unduh Slide Presentasi SENS 11 (PPTX)</a></li>
+                        <li><a href="tentang.html#referensi">Daftar 26 Referensi Lengkap</a></li>
+                        <li><a href="mailto:ridhodwiki768@gmail.com">ridhodwiki768@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Science and Engineering National Seminar 11 (SENS 11), Semarang, 22 Desember 2026</span>
+                <span>E-ISSN: 2985-3532</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/atlas-app.js" defer></script>
+</body>
+</html>

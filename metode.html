@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Metodologi Penelitian SIG | Atlas SIG Bali 2025 (SENS 11)</title>
+    <meta name="description" content="Metodologi deskriptif kuantitatif dan analisis spasial, alur enam tahap SIG, persamaan rasio per 1.000 pemeluk beserta daftar notasi, dasar regulasi, dan batasan penelitian.">
+    <meta name="theme-color" content="#04233B">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Atlas SIG Bali 2025 (SENS 11)">
+    <meta property="og:title" content="Metodologi Penelitian SIG | Atlas SIG Bali 2025 (SENS 11)">
+    <meta property="og:description" content="Enam tahap penelitian SIG, persamaan rasio per 1.000 pemeluk, landasan hukum tata ruang, dan batasan metode makalah SENS 11.">
+    <meta property="og:url" content="https://ridhodwiki.github.io/webgis-bali-2025/metode.html">
+    <meta property="og:image" content="https://ridhodwiki.github.io/webgis-bali-2025/img/sig/gambar1-alur-penelitian.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <div class="pub-strip">
+        <div class="container pub-strip-inner">
+            <div class="pub-strip-venue">
+                <strong>SENS 11</strong>
+                <span>Science and Engineering National Seminar 11, Semarang, 22 Desember 2026</span>
+            </div>
+            <div class="pub-strip-meta">E-ISSN: 2985-3532</div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-link">
+                <img src="img/sig/logo-sens11.png" alt="Logo Science and Engineering National Seminar 11" width="531" height="177" class="brand-logo" fetchpriority="high">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-title">
+                    <span class="brand-name">Atlas SIG Bali</span>
+                    <span class="brand-sub">Metodologi Penelitian</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Navigasi utama">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="peta.html" class="nav-link">Peta Interaktif</a>
+                <a href="data.html" class="nav-link">Data &amp; Statistik</a>
+                <a href="metode.html" class="nav-link" aria-current="page">Metodologi</a>
+                <a href="analisis.html" class="nav-link">Hasil &amp; Pembahasan</a>
+                <a href="tentang.html" class="nav-link">Makalah &amp; Penulis</a>
+            </nav>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span>Menu</span>
+            </button>
+        </div>
+
+        <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navigasi seluler">
+            <ul class="mobile-drawer-list">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="peta.html">Peta Interaktif</a></li>
+                <li><a href="data.html">Data &amp; Statistik</a></li>
+                <li><a href="metode.html" aria-current="page">Metodologi</a></li>
+                <li><a href="analisis.html">Hasil &amp; Pembahasan</a></li>
+                <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="page-masthead">
+            <div class="container">
+                <nav class="breadcrumb-trail" aria-label="Jalur halaman">
+                    <a href="index.html">Beranda</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Metodologi</span>
+                </nav>
+                <h1 data-hero="lead">II. Metodologi Penelitian</h1>
+                <p class="lead" data-hero="support">
+                    Pendekatan deskriptif kuantitatif berbasis analisis spasial SIG untuk memetakan, mengklasifikasi, dan membandingkan data statistik keagamaan sembilan kabupaten/kota Provinsi Bali tahun 2025.
+                </p>
+                <div class="masthead-rule" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- Pendekatan, Unit Analisis & Landasan Regulasi -->
+        <section class="section">
+            <div class="container two-col" data-stagger="wave">
+                <article class="panel" data-reveal="editorial">
+                    <h2 class="panel-heading">Jenis, Pendekatan, dan Unit Analisis</h2>
+                    <p style="font-size: var(--text-sm); color: var(--ink-secondary);">
+                        Penelitian ini menggunakan pendekatan deskriptif kuantitatif dengan analisis spasial menggunakan QGIS <a class="cite" href="tentang.html#ref-4">[4]</a>. Seluruh data berasal dari publikasi resmi pemerintah (data sekunder) tanpa survei lapangan <a class="cite" href="tentang.html#ref-1">[1]</a><a class="cite" href="tentang.html#ref-3">[3]</a>.
+                    </p>
+                    <p style="font-size: var(--text-sm); color: var(--ink-secondary);">
+                        Lokasi studi adalah Provinsi Bali dengan unit analisis sembilan wilayah administrasi tingkat kabupaten/kota: Jembrana, Tabanan, Badung, Gianyar, Klungkung (termasuk Nusa Penida), Bangli, Karangasem, Buleleng, dan Kota Denpasar untuk tahun data 2025 <a class="cite" href="tentang.html#ref-15">[15]</a>.
+                    </p>
+                </article>
+
+                <article class="panel" data-reveal="editorial">
+                    <h2 class="panel-heading">Landasan Hukum &amp; Kerangka Perencanaan</h2>
+                    <p style="font-size: var(--text-sm); color: var(--ink-secondary);">
+                        Tempat ibadah merupakan fasilitas sosial dasar yang keberadaannya perlu diperhitungkan dalam tata ruang wilayah. Makalah ini merujuk tiga landasan hukum utama di Indonesia:
+                    </p>
+                    <ul class="clean-list">
+                        <li><strong>UUD 1945 Pasal 29 ayat (2)</strong> <a class="cite" href="tentang.html#ref-2">[2]</a>: jaminan kemerdekaan tiap penduduk untuk memeluk agama dan beribadat menurut agama dan kepercayaannya.</li>
+                        <li><strong>UU Nomor 26 Tahun 2007 tentang Penataan Ruang</strong> <a class="cite" href="tentang.html#ref-18">[18]</a>: pengaturan perencanaan, pemanfaatan, dan pengendalian ruang wilayah.</li>
+                        <li><strong>Peraturan Bersama Menteri Agama dan Mendagri No. 9 dan 8 Tahun 2006</strong> <a class="cite" href="tentang.html#ref-19">[19]</a>: pedoman pemeliharaan kerukunan umat beragama dan pendirian rumah ibadat.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Alur 6 Tahap + Gambar 1 -->
+        <section class="section section-surface" aria-labelledby="heading-tahapan">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="heading-tahapan">Enam Tahapan Penelitian (Gambar 1)</h2>
+                    <p>Alur pengolahan dari pengumpulan data BPS dan batas administrasi hingga interpretasi pola ketimpangan wilayah.</p>
+                </div>
+
+                <figure class="figure-card" data-reveal="sheet" style="margin-bottom: var(--space-6);">
+                    <button type="button" class="figure-trigger" data-full-src="img/sig/gambar1-alur-penelitian.png" data-full-alt="Gambar 1. Diagram alur enam tahapan penelitian SIG" data-full-caption="Gambar 1. Alur tahapan penelitian.">
+                        <img src="img/sig/gambar1-alur-penelitian.png" alt="Gambar 1. Diagram alur enam tahapan penelitian SIG" width="1043" height="543">
+                    </button>
+                    <figcaption class="figure-caption">
+                        <strong>Gambar 1. Alur tahapan penelitian</strong>
+                        Diagram enam tahap sistematis pada makalah SENS 11. Klik gambar untuk memperbesar.
+                    </figcaption>
+                </figure>
+
+                <ol class="steps-list" data-stagger="wave">
+                    <li class="step-card" data-reveal="editorial">
+                        <span class="step-index">1</span>
+                        <h3>Pengumpulan data</h3>
+                        <p>
+                            Tabel jumlah pemeluk agama <a class="cite" href="tentang.html#ref-1">[1]</a> dan banyaknya tempat peribadatan per kabupaten/kota <a class="cite" href="tentang.html#ref-3">[3]</a> diambil dari BPS Provinsi Bali tahun 2025. Batas administrasi diambil sebagai shapefile poligon <a class="cite" href="tentang.html#ref-20">[20]</a>.
+                        </p>
+                    </li>
+                    <li class="step-card" data-reveal="editorial">
+                        <span class="step-index">2</span>
+                        <h3>Pengolahan data</h3>
+                        <p>
+                            Kategori tempat ibadah BPS disederhanakan menjadi empat kolom atribut: Masjid (masjid &amp; musala), Gereja (Protestan), Katedral (katedral, gereja &amp; kapel Katolik), dan Wihara (wihara, cetya &amp; Tri Dharma), sedangkan Pura dicatat tersendiri lalu totalnya dicocokkan ulang.
+                        </p>
+                    </li>
+                    <li class="step-card" data-reveal="editorial">
+                        <span class="step-index">3</span>
+                        <h3>Input ke QGIS</h3>
+                        <p>
+                            Layer poligon batas kabupaten/kota (<span class="mono" style="font-size: 0.8em;">BATAS_KABKOTA_AR</span>) dibuka di QGIS <a class="cite" href="tentang.html#ref-4">[4]</a>, kemudian data pemeluk dan tempat ibadah diisikan ke tabel atribut sesuai nama masing-masing wilayah.
+                        </p>
+                    </li>
+                    <li class="step-card" data-reveal="editorial">
+                        <span class="step-index">4</span>
+                        <h3>Klasifikasi &amp; pembuatan peta</h3>
+                        <p>
+                            Nilai total dikelompokkan ke dalam tiga kelas (sedikit, sedang, banyak) dengan simbologi <em>Graduated</em> mengikuti kaidah kartografi koroplet <a class="cite" href="tentang.html#ref-21">[21]</a><a class="cite" href="tentang.html#ref-22">[22]</a>: hijau untuk pemeluk dan biru untuk tempat ibadah.
+                        </p>
+                    </li>
+                    <li class="step-card" data-reveal="editorial">
+                        <span class="step-index">5</span>
+                        <h3>Analisis rasio &amp; korelasi</h3>
+                        <p>
+                            Kedua peta dibandingkan berdampingan, lalu diperkuat perhitungan rasio per 1.000 pemeluk (Persamaan 1) serta korelasi Pearson <a class="cite" href="tentang.html#ref-23">[23]</a> yang dibandingkan dengan Spearman <a class="cite" href="tentang.html#ref-24">[24]</a><a class="cite" href="tentang.html#ref-25">[25]</a>.
+                        </p>
+                    </li>
+                    <li class="step-card" data-reveal="editorial">
+                        <span class="step-index">6</span>
+                        <h3>Interpretasi wilayah</h3>
+                        <p>
+                            Sembilan wilayah dikelompokkan menjadi pola selaras, beban pemeluk tinggi dengan tempat ibadah relatif sedikit, dan tempat ibadah relatif melimpah, untuk merumuskan kesimpulan serta saran riset lanjutan.
+                        </p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Rumus (1), Daftar Notasi, Batas Kelas & Keterbatasan -->
+        <section class="section" aria-labelledby="heading-rumus">
+            <div class="container two-col" data-stagger="wave">
+                <article class="formula-panel" data-reveal="sheet">
+                    <h2 id="heading-rumus" style="font-size: var(--text-lg); margin-bottom: var(--space-2);">Persamaan Rasio &amp; Daftar Notasi</h2>
+                    <p style="font-size: var(--text-sm); color: var(--ink-secondary);">
+                        Rasio tempat peribadatan per 1.000 pemeluk dihitung untuk setiap kabupaten/kota maupun total seluruh Provinsi Bali:
+                    </p>
+                    <div class="equation-row" role="math" aria-label="R sub i sama dengan T sub i dibagi P sub i dikali seribu, Persamaan 1">
+                        <span>R<sub>i</sub> = (T<sub>i</sub> / P<sub>i</sub>) &times; 1.000</span>
+                        <span style="color: var(--ink-muted); font-size: var(--text-sm);">(1)</span>
+                    </div>
+                    <h3 style="font-size: var(--text-sm); margin-bottom: var(--space-3);">Daftar Notasi</h3>
+                    <dl class="notation-list">
+                        <dt>R<sub>i</sub></dt>
+                        <dd>rasio tempat peribadatan per 1.000 pemeluk wilayah <em>i</em></dd>
+                        <dt>T<sub>i</sub></dt>
+                        <dd>jumlah tempat peribadatan wilayah <em>i</em></dd>
+                        <dt>P<sub>i</sub></dt>
+                        <dd>jumlah pemeluk agama wilayah <em>i</em></dd>
+                    </dl>
+                    <p style="font-size: var(--text-xs); color: var(--ink-muted); margin-top: var(--space-4);">
+                        Untuk seluruh Provinsi Bali: <span class="mono">6.280 / 4.388.118 &times; 1.000 = 1,43</span> unit tempat ibadah per 1.000 pemeluk.
+                    </p>
+                </article>
+
+                <article class="panel" data-reveal="editorial">
+                    <h2 class="panel-heading">Keterbatasan Metode Penelitian</h2>
+                    <p style="font-size: var(--text-sm); color: var(--ink-secondary);">
+                        Temuan penelitian harus dibaca sebagai indikasi awal, bukan penilaian mutlak kecukupan layanan ibadah, karena lima keterbatasan berikut:
+                    </p>
+                    <ul class="clean-list">
+                        <li><strong>Agregasi kabupaten/kota:</strong> perbedaan sebaran antar kecamatan atau desa di dalam satu kabupaten/kota tidak tergambar.</li>
+                        <li><strong>Tanpa data kapasitas &amp; kondisi:</strong> data BPS hanya mencatat jumlah unit bangunan tanpa kapasitas tampung, jarak tempuh, atau kondisi fisik.</li>
+                        <li><strong>Cakupan pura umum:</strong> angka pura hanya meliputi Sad Kahyangan, Dang Kahyangan, dan Kahyangan Tiga, tidak mencakup pura keluarga.</li>
+                        <li><strong>Agregasi seluruh agama:</strong> rasio mencerminkan ketersediaan umum di wilayah, bukan kecukupan spesifik masing-masing kelompok agama.</li>
+                        <li><strong>Ketergantungan spasial &amp; ukuran sampel:</strong> uji korelasi pada 9 wilayah belum signifikan secara statistik dan belum memperhitungkan autokorelasi spasial antarwilayah (LISA) <a class="cite" href="tentang.html#ref-26">[26]</a>.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-title">Analisis Geospasial Tempat Peribadatan dan Pemeluk Agama Bali 2025</div>
+                    <p style="font-size: var(--text-sm); margin-bottom: var(--space-2);">
+                        Ridho Dwiki Zakaria, Bambang Agus Herlambang, S.Kom., M.Kom, dan Ahmad Khoirul Anam, S.Kom.
+                    </p>
+                    <p style="font-size: var(--text-xs); margin-bottom: 0;">
+                        Jurusan Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang.
+                    </p>
+                </div>
+                <div>
+                    <div class="footer-heading">Halaman Atlas</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="peta.html">Peta Interaktif</a></li>
+                        <li><a href="data.html">Data &amp; Statistik</a></li>
+                        <li><a href="metode.html">Metodologi</a></li>
+                        <li><a href="analisis.html">Hasil &amp; Pembahasan</a></li>
+                        <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Publikasi &amp; Unduhan</div>
+                    <ul class="footer-links">
+                        <li><a href="docs/Laporan_Progress_SIG_Bali_2025_SENS.docx" download>Unduh Makalah SENS 11 (DOCX)</a></li>
+                        <li><a href="docs/Presentasi_SENS11_SIG_Bali_2025.pptx" download>Unduh Slide Presentasi SENS 11 (PPTX)</a></li>
+                        <li><a href="tentang.html#referensi">Daftar 26 Referensi Lengkap</a></li>
+                        <li><a href="mailto:ridhodwiki768@gmail.com">ridhodwiki768@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Science and Engineering National Seminar 11 (SENS 11), Semarang, 22 Desember 2026</span>
+                <span>E-ISSN: 2985-3532</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/atlas-app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# DESIGN.md — WebGIS Bali 2025 (Editorial Cartographic Atlas · SENS 11)
+
+## Identity & Mode
+- **Surface Mode:** Read + Operate hybrid (academic publication companion + interactive WebGIS workbench).
+- **Theme:** Fixed light cartographic paper-and-ink theme so OpenStreetMap basemaps and QGIS choropleth colors render with true perceptual fidelity.
+- **Liveliness Dials:** ENERGY 2 (crisp publication hierarchy) · RHYTHM 3 (varied editorial composition per section) · MOTION 2 (purposeful cartographic choreography: editorial entrance, scroll curtain/wave reveals, count-up metrics, viewport-triggered charts, inspector morph, tactile micro-interactions, and native view transitions — zero decorative loops or bounce slop).
+
+## Design Decisions & Reasons (R-31)
+- **Palette:** Derived directly from the official SENS 11 emblem (`#04233B` navy, `#006064` teal, `#F3A600` gold on navy), the two QGIS choropleths (`#00441B` forest green for pemeluk, `#08306B` marine blue for tempat ibadah), and Gambar 4 (`#D95F0E` burnt orange for Denpasar bar fill; deepened to `#B94A08` for WCAG AA text contrast ≥ 4.93:1). Warm cartographic paper (`#FAF9F6`) separates figure sheets (`#FFFFFF`) cleanly without heavy drop shadows.
+- **Typography:** `Newsreader` (editorial optical serif) gives the SENS 11 paper scholarly authority; `Plus Jakarta Sans` handles UI controls, body prose, and `tabular-nums` data tables cleanly; `JetBrains Mono` is strictly limited to Equation (1), exact class thresholds, and BibTeX blocks.
+- **Layout:** Asymmetric editorial grids replace uniform icon-card templates. Container width caps at `1240px` (`1360px` on `peta.html` workbench) so wide screens grow calm margins while body prose stays within `65–72ch`.
+- **Elevation:** Single declaration per element (1px crisp border on resting cards/tables; soft offset elevation only on floating map legend and native modal dialogs). Zero colored left stripes, zero eyebrow capsule badges above headings, zero decorative dot grids.
+- **Icons:** Lightweight inline SVGs (consistent `1.75px` stroke, `aria-hidden="true"`) replace FontAwesome and emoji to eliminate render-blocking icon fonts and keep semantic focus on cartographic content.
+- **Accessibility:** WCAG 2.2 AA contrast verified mathematically across all pairings; single `<h1>` per page with unbroken heading levels; skip-to-content link; keyboard-accessible tabs, mobile drawer, `<details>` appendix, and `<dialog>` figure lightbox; `cursor: pointer` on all enabled controls; `>= 44px` tap targets on touch/mobile; proportional `prefers-reduced-motion: reduce` support (removes spatial motion while preserving subtle color/opacity state feedback).
+- **Motion System (R-19, R-31):** All motion uses compositor-only properties (`transform`, `opacity`, `clip-path`) with exponential deceleration (`cubic-bezier(0.16, 1, 0.3, 1)`), faster exits (`150ms`), non-uniform stagger capped under `220ms`, progressive enhancement (content visible if JS is disabled), and zero endless loops.

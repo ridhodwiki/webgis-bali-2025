@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hasil, Pembahasan &amp; Kesimpulan | Atlas SIG Bali 2025 (SENS 11)</title>
+    <meta name="description" content="Hasil pemetaan koroplet, pembahasan rasio Denpasar 0,70 vs Tabanan 2,59, korelasi Pearson r = 0,35, komparasi studi terdahulu, serta kesimpulan dan saran lanjutan.">
+    <meta name="theme-color" content="#04233B">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Atlas SIG Bali 2025 (SENS 11)">
+    <meta property="og:title" content="Hasil, Pembahasan &amp; Kesimpulan | Atlas SIG Bali 2025 (SENS 11)">
+    <meta property="og:description" content="Komparasi peta koroplet, analisis rasio Denpasar 0,70 vs Tabanan 2,59, korelasi Pearson r = 0,35, dan saran penelitian lanjutan.">
+    <meta property="og:url" content="https://ridhodwiki.github.io/webgis-bali-2025/analisis.html">
+    <meta property="og:image" content="https://ridhodwiki.github.io/webgis-bali-2025/img/sig/gambar4-grafik-rasio.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <div class="pub-strip">
+        <div class="container pub-strip-inner">
+            <div class="pub-strip-venue">
+                <strong>SENS 11</strong>
+                <span>Science and Engineering National Seminar 11, Semarang, 22 Desember 2026</span>
+            </div>
+            <div class="pub-strip-meta">E-ISSN: 2985-3532</div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-link">
+                <img src="img/sig/logo-sens11.png" alt="Logo Science and Engineering National Seminar 11" width="531" height="177" class="brand-logo" fetchpriority="high">
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-title">
+                    <span class="brand-name">Atlas SIG Bali</span>
+                    <span class="brand-sub">Hasil &amp; Pembahasan</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Navigasi utama">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="peta.html" class="nav-link">Peta Interaktif</a>
+                <a href="data.html" class="nav-link">Data &amp; Statistik</a>
+                <a href="metode.html" class="nav-link">Metodologi</a>
+                <a href="analisis.html" class="nav-link" aria-current="page">Hasil &amp; Pembahasan</a>
+                <a href="tentang.html" class="nav-link">Makalah &amp; Penulis</a>
+            </nav>
+
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <span>Menu</span>
+            </button>
+        </div>
+
+        <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navigasi seluler">
+            <ul class="mobile-drawer-list">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="peta.html">Peta Interaktif</a></li>
+                <li><a href="data.html">Data &amp; Statistik</a></li>
+                <li><a href="metode.html">Metodologi</a></li>
+                <li><a href="analisis.html" aria-current="page">Hasil &amp; Pembahasan</a></li>
+                <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="page-masthead">
+            <div class="container">
+                <nav class="breadcrumb-trail" aria-label="Jalur halaman">
+                    <a href="index.html">Beranda</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Hasil &amp; Pembahasan</span>
+                </nav>
+                <h1 data-hero="lead">III. Hasil dan Pembahasan &amp; IV. Kesimpulan</h1>
+                <p class="lead" data-hero="support">
+                    Perbandingan spasial dua peta tematik koroplet, evaluasi rasio per 1.000 pemeluk, uji korelasi Pearson (r = 0,35), keterkaitannya dengan kajian terdahulu, serta arah penelitian lanjutan.
+                </p>
+                <div class="masthead-rule" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- Komparasi Peta Koroplet (Gambar 2 & Gambar 3) -->
+        <section class="section" aria-labelledby="heading-komparasi">
+            <div class="container">
+                <div class="section-header-split">
+                    <div>
+                        <h2 id="heading-komparasi">Komparasi Visual Peta Pemeluk dan Tempat Peribadatan</h2>
+                        <p>
+                            Warna gelap pada peta menandai kelas jumlah absolut lebih tinggi antarwilayah, bukan langsung tingkat kecukupan fasilitas.
+                        </p>
+                    </div>
+                    <a href="peta.html" class="btn btn-secondary btn-sm">Buka Mode Interaktif Berdampingan</a>
+                </div>
+
+                <div class="figures-grid" data-stagger="wave" style="margin-bottom: var(--space-5);">
+                    <figure class="figure-card" data-reveal="sheet">
+                        <button type="button" class="figure-trigger" data-full-src="img/sig/gambar3-peta-pemeluk-osm.png" data-full-alt="Gambar 3. Peta tematik jumlah pemeluk agama Provinsi Bali 2025 (hijau)" data-full-caption="Gambar 3. Peta tematik total jumlah pemeluk agama per kabupaten/kota di Provinsi Bali tahun 2025 (hijau).">
+                            <img src="img/sig/gambar3-peta-pemeluk-osm.png" alt="Gambar 3. Peta tematik jumlah pemeluk agama Provinsi Bali 2025 berwarna hijau" width="970" height="840">
+                        </button>
+                        <figcaption class="figure-caption">
+                            <strong>Gambar 3. Peta Pemeluk Agama (Hijau)</strong>
+                            Kelas banyak (&gt; 539.701): Buleleng dan Kota Denpasar. Sedang (330.874 - 539.701): Tabanan, Badung, Gianyar, Karangasem. Sedikit (&le; 330.873): Jembrana, Bangli, Klungkung.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="figure-card" data-reveal="sheet">
+                        <button type="button" class="figure-trigger" data-full-src="img/sig/gambar2-peta-ibadah-osm.png" data-full-alt="Gambar 2. Peta tematik jumlah tempat peribadatan Provinsi Bali 2025 (biru)" data-full-caption="Gambar 2. Peta tematik total jumlah tempat peribadatan per kabupaten/kota di Provinsi Bali tahun 2025 (biru).">
+                            <img src="img/sig/gambar2-peta-ibadah-osm.png" alt="Gambar 2. Peta tematik jumlah tempat peribadatan Provinsi Bali 2025 berwarna biru" width="970" height="840">
+                        </button>
+                        <figcaption class="figure-caption">
+                            <strong>Gambar 2. Peta Tempat Peribadatan (Biru)</strong>
+                            Kelas banyak (&gt; 938): hanya Tabanan. Sedang (549 - 938): Buleleng, Badung, Gianyar, Karangasem. Sedikit (&le; 548): Jembrana, Bangli, Klungkung, dan Kota Denpasar.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="two-col" data-stagger="wave">
+                    <article class="finding-item tone-orange" data-reveal="editorial">
+                        <div class="finding-meta">
+                            <span class="finding-tag">Ketimpangan paling mencolok</span>
+                            <span class="finding-stat" data-countup="0.70" data-decimals="2" data-suffix=" / 1.000">0,70 / 1.000</span>
+                        </div>
+                        <h3>Kota Denpasar: Pemeluk Tinggi, Fasilitas Sedikit</h3>
+                        <p>
+                            Kota Denpasar memiliki 676.383 pemeluk agama (terbanyak kedua setelah Buleleng) pada wilayah administrasi kecil, namun hanya tercatat 474 tempat ibadah. Rasionya 0,70 per 1.000 pemeluk, sekitar separuh rata-rata Bali (1,43).
+                        </p>
+                    </article>
+
+                    <article class="finding-item tone-green" data-reveal="editorial">
+                        <div class="finding-meta">
+                            <span class="finding-tag">Ketersediaan relatif tertinggi</span>
+                            <span class="finding-stat" data-countup="2.59" data-decimals="2" data-suffix=" / 1.000">2,59 / 1.000</span>
+                        </div>
+                        <h3>Tabanan: Selisih Sekitar 3,7 Kali dari Denpasar</h3>
+                        <p>
+                            Tabanan menampung 479.889 pemeluk (kelas sedang), tetapi memiliki 1.243 tempat ibadah (tertinggi di Bali). Selain Tabanan, Bangli (2,10) dan Klungkung (1,99) menempati rasio tertinggi kedua dan ketiga meskipun jumlah pemeluknya sedikit.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pembahasan Korelasi & Perbandingan Kajian Terdahulu -->
+        <section class="section section-surface" aria-labelledby="heading-korelasi">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="heading-korelasi">Korelasi Pearson (r = 0,35) dan Posisi terhadap Kajian Terdahulu</h2>
+                    <p>
+                        Korelasi antara jumlah pemeluk dan jumlah tempat ibadah sebesar 0,35 tergolong positif lemah dan belum signifikan secara statistik pada sembilan wilayah <a class="cite" href="tentang.html#ref-23">[23]</a><a class="cite" href="tentang.html#ref-25">[25]</a>.
+                    </p>
+                </div>
+
+                <div class="split-ratio-grid">
+                    <div class="chart-panel" data-reveal="sheet">
+                        <h3>Grafik Interaktif Rasio Tempat Ibadah per 1.000 Pemeluk (Gambar 4)</h3>
+                        <p class="chart-subtitle">Membaca warna peta bersama rasio memperlihatkan wilayah yang perlu diprioritaskan</p>
+                        <div class="chart-box">
+                            <canvas id="chartRasioBali" aria-label="Grafik batang horizontal rasio tempat peribadatan per 1.000 pemeluk di Bali 2025" role="img"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="prose" data-reveal="editorial" style="max-width: none;">
+                        <h3 style="margin-bottom: var(--space-3);">Faktor Non-Demografis &amp; Perbandingan Literatur</h3>
+                        <p style="font-size: var(--text-sm);">
+                            Lemahnya korelasi (r = 0,35) mengindikasikan bahwa jumlah pemeluk bukan satu-satunya penentu banyaknya tempat ibadah. Luas wilayah, sejarah permukiman, struktur desa adat, serta kebijakan pembangunan ruang ikut berperan, meskipun data sekunder belum dapat memisahkan pengaruh masing-masing faktor.
+                        </p>
+                        <p style="font-size: var(--text-sm);">
+                            Temuan ini sejalan dengan studi terdahulu di Indonesia. Pada skala kelurahan di Banyumanik, Basyiroh dkk. <a class="cite" href="tentang.html#ref-5">[5]</a> menemukan selisih antara data BPS dan survei lapangan, sementara Putri &amp; Amin <a class="cite" href="tentang.html#ref-6">[6]</a> menyimpulkan faktor demografi kurang berpengaruh terhadap keberadaan tempat ibadah di Kota Surakarta.
+                        </p>
+                        <p style="font-size: var(--text-sm);">
+                            Kajian lain memetakan masjid pada skala kota di Malang <a class="cite" href="tentang.html#ref-7">[7]</a> dan Manado <a class="cite" href="tentang.html#ref-8">[8]</a>, atau memetakan tempat ibadah di Banjarmasin <a class="cite" href="tentang.html#ref-9">[9]</a>, Mamasa <a class="cite" href="tentang.html#ref-10">[10]</a>, Timor Tengah Utara <a class="cite" href="tentang.html#ref-11">[11]</a>, serta penentuan lokasi berbasis SIG <a class="cite" href="tentang.html#ref-12">[12]</a>. Pendekatan rasio pemerataan fasilitas publik juga banyak dipakai pada kajian aksesibilitas ruang bermain <a class="cite" href="tentang.html#ref-13">[13]</a>, layanan kesehatan <a class="cite" href="tentang.html#ref-14">[14]</a>, distribusi zakat antarmasjid <a class="cite" href="tentang.html#ref-16">[16]</a>, dan distribusi pangan <a class="cite" href="tentang.html#ref-17">[17]</a>.
+                        </p>
+                        <p style="font-size: var(--text-sm);">
+                            Penelitian ini mengisi celah tersebut dengan menyandingkan dua peta koroplet semua agama pada seluruh kabupaten/kota dalam satu provinsi, sekaligus mencatat perlunya analisis ketergantungan spasial (LISA) <a class="cite" href="tentang.html#ref-26">[26]</a> pada studi berikutnya.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IV. Kesimpulan & Penelitian Lanjutan -->
+        <section class="section" aria-labelledby="heading-kesimpulan">
+            <div class="container two-col" data-stagger="wave">
+                <article class="panel" data-reveal="editorial">
+                    <h2 id="heading-kesimpulan" style="font-size: var(--text-lg); margin-bottom: var(--space-3);">IV. Kesimpulan Utama</h2>
+                    <ul class="clean-list">
+                        <li>Sebaran tempat peribadatan di Provinsi Bali tahun 2025 tidak sebanding dengan sebaran pemeluk agama.</li>
+                        <li>Kota Denpasar menampung pemeluk terbanyak kedua (676.383 jiwa) tetapi memiliki rasio tempat ibadah terendah (0,70 per 1.000 pemeluk). Tabanan memiliki rasio tertinggi (2,59), dengan rata-rata seluruh Bali 1,43 dan selisih antarwilayah sekitar 3,7 kali.</li>
+                        <li>Korelasi Pearson sebesar 0,35 tergolong lemah dan belum signifikan pada sembilan wilayah, sehingga jumlah tempat ibadah tidak otomatis mengikuti jumlah pemeluk.</li>
+                        <li>Peta koroplet dan rasio berfungsi sebagai indikasi awal bagi pemerintah daerah untuk memetakan prioritas perencanaan fasilitas ibadah serta mengomunikasikan data statistik keagamaan secara spasial.</li>
+                    </ul>
+                </article>
+
+                <article class="panel" data-reveal="editorial">
+                    <h2 style="font-size: var(--text-lg); margin-bottom: var(--space-3);">Saran Penelitian Lanjutan</h2>
+                    <ul class="clean-list">
+                        <li>Menambahkan variabel <strong>kapasitas tampung</strong>, <strong>jangkauan layanan (jarak/aksesibilitas)</strong>, dan <strong>kondisi fisik bangunan</strong> agar evaluasi kecukupan layanan lebih komprehensif.</li>
+                        <li>Menurunkan unit analisis ke tingkat <strong>kecamatan atau desa</strong>, karena agregasi kabupaten/kota menyembunyikan ketimpangan internal wilayah.</li>
+                        <li>Memisahkan layer dan rasio menurut masing-masing agama agar kebutuhan spesifik kelompok mayoritas dan minoritas terbaca sesuai pedoman PBM 2 Menteri <a class="cite" href="tentang.html#ref-19">[19]</a>.</li>
+                        <li>Menerapkan uji autokorelasi spasial lokal (LISA) <a class="cite" href="tentang.html#ref-26">[26]</a> untuk mengukur klaster dan ketergantungan antarwilayah bertetangga.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-title">Analisis Geospasial Tempat Peribadatan dan Pemeluk Agama Bali 2025</div>
+                    <p style="font-size: var(--text-sm); margin-bottom: var(--space-2);">
+                        Ridho Dwiki Zakaria, Bambang Agus Herlambang, S.Kom., M.Kom, dan Ahmad Khoirul Anam, S.Kom.
+                    </p>
+                    <p style="font-size: var(--text-xs); margin-bottom: 0;">
+                        Jurusan Informatika, Fakultas Teknik dan Informatika, Universitas PGRI Semarang.
+                    </p>
+                </div>
+                <div>
+                    <div class="footer-heading">Halaman Atlas</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="peta.html">Peta Interaktif</a></li>
+                        <li><a href="data.html">Data &amp; Statistik</a></li>
+                        <li><a href="metode.html">Metodologi</a></li>
+                        <li><a href="analisis.html">Hasil &amp; Pembahasan</a></li>
+                        <li><a href="tentang.html">Makalah &amp; Penulis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Publikasi &amp; Unduhan</div>
+                    <ul class="footer-links">
+                        <li><a href="docs/Laporan_Progress_SIG_Bali_2025_SENS.docx" download>Unduh Makalah SENS 11 (DOCX)</a></li>
+                        <li><a href="docs/Presentasi_SENS11_SIG_Bali_2025.pptx" download>Unduh Slide Presentasi SENS 11 (PPTX)</a></li>
+                        <li><a href="tentang.html#referensi">Daftar 26 Referensi Lengkap</a></li>
+                        <li><a href="mailto:ridhodwiki768@gmail.com">ridhodwiki768@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Science and Engineering National Seminar 11 (SENS 11), Semarang, 22 Desember 2026</span>
+                <span>E-ISSN: 2985-3532</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/chart.umd.min.js" defer></script>
+    <script src="js/atlas-app.js" defer></script>
+</body>
+</html>
